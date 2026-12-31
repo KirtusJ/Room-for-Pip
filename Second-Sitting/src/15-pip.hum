@@ -1,0 +1,133 @@
+# Pip, the portrait photographer. Hinges are children of the chest.
+fn pip(){
+ bind(50,0,pos(0,0,0))
+ bind(51,50,pos(0,0,773))
+ ball(51,42,zero(),pos(582,484,632))
+ start(51,"ball44",40) solid(pos(0,-158,-13),pos(516,398,552),zero())
+ start(51,"ball40",41) solid(pos(0,-376,-42),pos(370,226,385),zero())
+ bind(52,51,pos(0,-75,600))
+ ball(52,43,zero(),pos(667,565,570))
+ start(52,"ball48",40) solid(pos(0,-203,-77),pos(609,399,483),zero())
+ for i in 0 .. 2{
+  j=2*i-1
+  ball(52,45,pos(j*237,-482,55),pos(263,195,284))
+  bind(55+i,52,pos(j*242,-669,45))
+  ball(55+i,44,zero(),pos(90,63,124))
+  bead(55+i,1,pos(-26,-56,53),22)
+  # Two round brass spectacles
+  trim(52,27,pos(j*246,-711,58),pos(226,226,383))
+  roll(52,26,pos(j*498,-485,50),pos(24,24,226))
+  bead(52,27,pos(j*489,-710,54),35)
+  bind(53+i,51,pos(j*518,0,150))
+  start(53+i,"ball",43) solid(pos(j*49,35,-220),pos(143,329,410),pos(185,0,0))
+  start(53+i,"ball",42) solid(pos(j*116,-3,-197),pos(110,262,317),pos(240,0,0))
+  start(53+i,"cyl",26) solid(pos(j*151,-4,-17),pos(99,99,55),pos(0,900,0))
+  start(53+i,"cyl",27) solid(pos(j*209,-4,-17),pos(49,49,21),pos(0,900,0))
+  bind(57+i,50,pos(j*249,-57,121))
+  cylinder(57+i,26,pos(0,44,128),pos(54,54,161))
+  ball(57+i,41,pos(0,-91,0),pos(212,306,113))
+  for k in 0 .. 2{ball(57+i,3,pos(82*(2*k-1),-278,-19),pos(100,164,80))}
+ }
+ box(52,27,pos(0,-719,55),pos(37,18,17))
+ ball(52,41,pos(0,-673,-139),pos(166,202,77))
+ bind(60,52,pos(0,-505,-224))
+ ball(60,46,pos(0,-150,0),pos(136,184,61))
+ ball(52,47,pos(0,-571,-207),pos(128,130,81))
+ # Enamel collar and bow
+ hoop(51,27,pos(0,0,278),pos(542,475,710))
+ for j in 0 .. 2{start(51,"ball",42) solid(pos((2*j-1)*129,-533,204),pos(146,68,98),pos(0,0,(2*j-1)*181))}
+ bead(51,27,pos(0,-595,204),71)
+ # Small blue cap with a brass button and two swept tail feathers
+ bone(61,52,pos(-79,62,464),pos(-75,-185,0))
+ cylinder(61,35,pos(0,0,15),pos(411,411,80))
+ cylinder(61,27,pos(0,0,68),pos(429,429,20))
+ ball(61,42,pos(0,0,137),pos(480,468,159))
+ ball(61,43,pos(0,-316,5),pos(338,267,55))
+ bead(61,26,pos(0,0,295),57)
+ for i in 0 .. 2 {
+  start(51,"ball",43-i) solid(pos((i*2-1)*97,439,-83),pos(126,377,88),pos(410+i*150,0,0))
+ }
+ bind(59,51,pos(0,406,143))
+ roll(59,26,pos(0,90,0),pos(146,146,103))
+ roll(59,27,pos(0,309,0),pos(51,51,201))
+ for k in 0 .. 2{
+  start(59,"ring22",26) solid(pos((k*2-1)*176,526,0),pos(156,156,156),pos(900,0,0))
+ }
+ bead(59,27,pos(0,519,0),65)
+}
+fn apparatus(){
+ # Cherrywood box, pleated bellows, brass rapid lens and an outsized red release.
+ bind(70,0,pos(0,-7580,0))
+ for i in 0 .. 2{
+  j=i*2-1
+  start(70,"box",25) solid(pos(j*370,0,612),pos(69,76,646),pos(0,-j*192,0))
+  start(70,"box",26) solid(pos(j*558,0,68),pos(83,92,64),pos(0,-j*192,0))
+ }
+ start(70,"box",24) solid(pos(0,-246,606),pos(73,74,639),pos(-182,0,0))
+ box(70,26,pos(0,0,1150),pos(467,316,70))
+ box(70,24,pos(0,0,1607),pos(830,454,438))
+ box(70,25,pos(0,0,1607),pos(766,465,375))
+ for i in 0 .. 2{
+  j=i*2-1
+  box(70,26,pos(j*736,0,1607),pos(32,495,470))
+  box(70,27,pos(0,0,1607+j*425),pos(839,488,16))
+  for k in 0 .. 2{
+   bead(70,27,pos(j*734,502,1607+(k*2-1)*352),37)
+  }
+ }
+ bind(71,70,pos(0,470,1607))
+ for k in 0 .. 6{
+  r=357-13*k
+  box(71,44,pos(0,k*66,0),pos(r,27,r))
+  box(71,52,pos(0,k*66+32,0),pos(r-25,12,r-25))
+ }
+ roll(71,26,pos(0,422,0),pos(300,300,99))
+ roll(71,27,pos(0,516,0),pos(317,317,27))
+ roll(71,44,pos(0,550,0),pos(264,264,17))
+ roll(71,49,pos(0,571,0),pos(227,227,12))
+ roll(71,48,pos(0,586,0),pos(184,184,10))
+ roll(71,44,pos(0,597,0),pos(151,151,9))
+ bead(71,1,pos(55,619,90),46)
+ bead(71,1,pos(112,617,22),16)
+ # Reflector and bulb
+ cylinder(70,26,pos(-624,0,2328),pos(53,53,286))
+ roll(70,26,pos(-622,26,2601),pos(422,422,100))
+ roll(70,45,pos(-622,138,2601),pos(368,368,21))
+ trim(70,27,pos(-622,177,2601),pos(376,376,422))
+ bead(70,36,pos(-622,204,2601),191)
+ bind(72,70,pos(-622,210,2601))
+ bead(72,51,zero(),222)
+ box(70,26,pos(687,0,1065),pos(83,143,137))
+ start(70,"cyl",44) solid(pos(782,0,976),pos(156,156,60),pos(0,900,0))
+ bind(73,70,pos(944,0,976))
+ start(73,"cyl",55) solid(zero(),pos(141,141,112),pos(0,900,0))
+ start(73,"cyl",57) solid(pos(111,0,0),pos(122,122,20),pos(0,900,0))
+ box(70,35,pos(155,101,2190),pos(620,130,149))
+ for k in 0 .. 5{
+  x=610-k*229
+  roll(70,26,pos(x,252,2190),pos(99,99,36))
+  roll(70,44,pos(x,291,2190),pos(77,77,22))
+  bind(74+k,70,pos(x,326,2190))
+  ball(74+k,50,zero(),pos(73,47,73))
+ }
+ maker()
+ # Reel on the rear of the plate holder
+ box(70,44,pos(0,-481,1599),pos(511,45,309))
+ box(70,25,pos(0,-538,1599),pos(464,22,265))
+ for k in 0 .. 2{roll(70,26,pos(277*(k*2-1),-605,1600),pos(140,140,70))}
+}
+# A brass maker’s plate below the bellows. The viewer reads toward minus X.
+fn maker(){
+ box(70,26,pos(0,377,992),pos(453,45,151))
+ box(70,35,pos(0,426,992),pos(437,6,135))
+ for i in 0 .. 2{
+  x=215-i*430
+  roll(70,27,pos((i*2-1)*395,444,992),pos(19,19,12))
+  box(70,27,pos(x+60,446,992),pos(21,14,96))
+  box(70,27,pos(x+14,446,1070),pos(58,14,18))
+  box(70,27,pos(x+14,446,980),pos(58,14,18))
+  box(70,27,pos(x-43,446,1026),pos(20,14,57))
+  box(70,27,pos(0,446,992+(2*i-1)*79),pos(49,14,17))
+ }
+ box(70,27,pos(0,446,992),pos(19,14,93))
+}

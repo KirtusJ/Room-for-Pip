@@ -1,0 +1,44 @@
+# ROOM FOR PIP | millimetres, tenths of a degree, 12 exposures per second.
+fn n(x){ put(decimal(x),32) }
+fn nl(x){ put(decimal(x),10) }
+fn triple(x,y,z){ n(x) n(y) n(z) }
+fn pos(x,y,z){ v=list(3) v[0]=x v[1]=y v[2]=z return v }
+fn emit(v){triple(v[0],v[1],v[2])}
+fn zero(){return pos(0,0,0)}
+fn unit(){return pos(1000,1000,1000)}
+fn bone(id,pa,xyz,rot){put("B ") n(id) n(pa) emit(xyz) emit(rot) put("1000 1000 1000\n")}
+fn bind(id,pa,xyz){bone(id,pa,xyz,zero())}
+fn start(id,shape,col){put("M ") n(id) put(shape,32) n(col)}
+fn solid(xyz,size,rot){ emit(xyz) emit(size) emit(rot) put(10) }
+fn box(id,c,p,s){start(id,"box",c) solid(p,s,zero())}
+fn ball(id,c,p,s){start(id,"ball",c) solid(p,s,zero())}
+fn bead(id,c,p,r){start(id,"ball14",c) solid(p,pos(r,r,r),zero())}
+fn cylinder(id,c,p,s){start(id,"cyl",c) solid(p,s,zero())}
+fn roll(id,c,p,s){start(id,"cyl",c) solid(p,s,pos(900,0,0))}
+fn trim(id,c,p,s){start(id,"ring6",c) solid(p,s,pos(900,0,0))}
+fn hoop(id,c,p,s){start(id,"ring6",c) solid(p,s,zero())}
+fn absval(x){if x<0{return -x}return x}
+fn minv(a,b){if a<b{return a}return b}
+fn maxv(a,b){if a>b{return a}return b}
+fn clamp(a,lo,hi){return maxv(lo,minv(hi,a))}
+fn wave(a){
+ a=((a%3600)+3600)%3600
+ flip=1
+ if a>=1800{a-=1800 flip=-1}
+ k=a*(1800-a)
+ return flip*4000*k/(4050000-k)
+}
+fn sn(a,r){return wave(a)*r/1000}
+fn cs(a,r){return wave(a+900)*r/1000}
+fn turn(id,p,r,k){put("T ") n(id) emit(p) emit(r) emit(k) put(10)}
+fn pose(id,p,r){turn(id,p,r,unit())}
+fn angle(id,x,y,z){pose(id,zero(),pos(x,y,z))}
+fn move(id,x,y,z){pose(id,pos(x,y,z),zero())}
+fn scale(id,x,y,z){turn(id,zero(),zero(),pos(x,y,z))}
+fn hide(id){move(id,0,0,-82000)}
+fn lin(t,a,b){return clamp((t-a)*1000/(b-a),0,1000)}
+fn ease(t,a,b){x=lin(t,a,b) return x*x*(3000-2*x)/1000000}
+fn e(t,a,b,h){return h*ease(t,a,b)/1000}
+fn pulse(t,at,half,amt){return amt*(1000-ease(absval(t-at),0,half))/1000}
+fn drift(t,a,b,h){return h*lin(t,a,b)/1000}
+fn arc(t,a,b,h){x=lin(t,a,b) return 4*h*x*(1000-x)/1000000}

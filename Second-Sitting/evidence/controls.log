@@ -1,0 +1,15 @@
+PASS  exposures=2160 shots=56 poses=98754 printer=343 voices=63 
+Rejected drop last | humboldt: work/exam.hb stopped at offset 533: truncated or extended line 97: if id!=2159 or shot!=56 or voice!=63{stop("truncated or ex
+Rejected frame repeated | humboldt: work/exam.hb stopped at offset 1139: frame sequence 210 line 57: if field(line,1)!=id{stop("frame sequence ",decimal(id))} 
+Rejected misplaced plate | humboldt: work/exam.hb stopped at offset 1263: incorrect still 1309 line 66: if n<0 or field(line,1)!=n or field(line,2)!=target(n){sto
+Rejected missing wing | humboldt: work/exam.hb stopped at offset 865: Pip 0 line 36: if j!=12 and keys[50+j]==0{stop("Pip ",decimal(id))} 
+Rejected zero scale | humboldt: work/exam.hb stopped at offset 1091: scale line 52: if field(line,k)<1 or field(line,k)>1200{stop("scale")} 
+Rejected missed detent | humboldt: work/exam.hb stopped at offset 937: button 348 line 41: if pressframe(id)!=p{stop("button ",decimal(id))} 
+Rejected extra joint | humboldt: work/exam.hb stopped at offset 970: bad or duplicate joint 0 line 45: if j<1 or j>103 or keys[j]!=0{stop("bad or duplicate jo
+Rejected skipped shot | humboldt: work/exam.hb stopped at offset 1181: shot sequence line 60: if q<1 or q<shot or q>shot+1{stop("shot sequence")} 
+Rejected wild gain | humboldt: work/exam.hb stopped at offset 1305: printer range line 70: if k<0 or k>1000{stop("printer range")} 
+Rejected subframe voice | humboldt: work/exam.hb stopped at offset 478: speech not on exposure line 91: if field(line,2)%2000!=0{stop("speech not on exposure")} 
+Rejected invalid lens | humboldt: work/exam.hb stopped at offset 1225: lens line 61: if field(line,9)<150 or field(line,9)>1000 or field(line,10)<1 or field(li
+Rejected frozen selector | humboldt: work/exam.hb stopped at offset 1062: selector angle 718 line 49: if ((id==362 or id==2039) and y!=660) or (id==718 and y!=220
+Rejected spring stuck | humboldt: work/exam.hb stopped at offset 1062: selector angle 1954 line 49: if ((id==362 or id==2039) and y!=660) or (id==718 and y!=22
+Rejected empty wall | humboldt: work/exam.hb stopped at offset 1163: portrait framing line 59: if id==1896 and field(line,6)!=0{stop("portrait framing")} 

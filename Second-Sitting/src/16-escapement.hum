@@ -1,0 +1,67 @@
+fn enamel(x,z,digit){
+ mask=63
+ if digit==1{mask=6}
+ if digit==2{mask=91}
+ if digit==3{mask=79}
+ if digit==4{mask=102}
+ if digit==8{mask=127}
+ for k in 0 .. 7{
+  if mask%2==1{
+   if k==0 or k==3 or k==6{
+    y=0
+    if k==0{y=37}
+    if k==3{y=-37}
+    box(79,35,pos(x,54,z+y),pos(19,3,6))
+   }else{
+    y=19 if k==2 or k==4{y=-19}
+    side=19 if k==1 or k==2{side=-19}
+    box(79,35,pos(x+side,54,z+y),pos(6,3,18))
+   }
+  }
+  mask/=2
+ }
+}
+fn escapement(){
+ box(70,26,pos(902,177,1942),pos(152,58,38))
+ cylinder(70,26,pos(1009,177,2048),pos(62,62,122))
+ bind(79,70,pos(1035,211,2280))
+ roll(79,53,pos(0,-33,0),pos(348,348,65))
+ roll(79,26,zero(),pos(342,342,40))
+ roll(79,45,pos(0,39,0),pos(315,315,13))
+ trim(79,27,pos(0,47,0),pos(317,317,198))
+ trim(79,26,pos(0,53,0),pos(185,185,46))
+ for j in 0 .. 25{
+  r=660-55*j
+  tall=9
+  if j%8==0{tall=21}
+  start(79,"box",35)
+  solid(pos(sn(r,182),55,cs(r,182)),pos(4,3,tall),pos(0,r,0))
+ }
+ enamel(235,107,4) enamel(96,238,8)
+ enamel(-65,238,1) enamel(-127,238,3)
+ enamel(-206,107,2) enamel(-268,107,0)
+ for j in 0 .. 2{
+  dir=2*j-1
+  box(79,26,pos(0,54,-185+dir*65),pos(58,4,7))
+  start(79,"box",26)
+  solid(pos(0,54,-185),pos(5,4,77),pos(0,dir*358,0))
+  bead(79,26,pos(dir*214,53,-161),15)
+ }
+ bind(80,79,pos(0,72,0))
+ box(80,55,pos(0,0,54),pos(14,8,112))
+ start(80,"cone0",55) solid(pos(0,0,151),pos(26,11,32),zero())
+ roll(80,55,pos(0,0,-75),pos(29,29,9))
+ roll(80,26,pos(0,7,0),pos(47,47,11))
+ bead(80,27,pos(0,18,0),27)
+}
+fn selectdelay(f){
+ a=760-e(f,352,357,100)+pulse(f,357,2,-35)
+ for i in 0 .. 3{
+  t=710 if i==1{t=1154} if i==2{t=1653}
+  a-=e(f,t,t+4,440)+pulse(f,t+4,2,61)-pulse(f,t+6,2,19)
+ }
+ a+=pulse(f,1954,3,139)-pulse(f,1957,2,34)+pulse(f,1961,2,68)
+ a+=pulse(f,2023,2,146)-pulse(f,2025,2,29)+e(f,2025,2032,1320)
+ a+=pulse(f,2032,2,89)-pulse(f,2035,2,54)
+ angle(80,0,a,0)
+}

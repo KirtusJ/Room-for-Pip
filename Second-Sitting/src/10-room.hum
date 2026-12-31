@@ -1,0 +1,154 @@
+# Varnished plank floor. A pair of wine-red drapes. The gilt sun on the backcloth.
+fn paints(){
+put("P 22 824321 85 620 0 1\n")
+put("P 23 135052 40 700 0 2\n")
+put("P 24 4b2119 110 410 0 0\n")
+put("P 25 984c2b 100 410 0 0\n")
+put("P 26 c88a36 790 310 0 0\n")
+put("P 27 ffd580 620 255 0 0\n")
+put("P 28 701b26 50 660 0 3\n")
+put("P 29 af2731 60 560 0 3\n")
+put("P 30 421826 70 570 0 3\n")
+put("P 31 143746 60 630 0 4\n")
+put("P 32 275465 40 690 0 4\n")
+put("P 33 d79653 220 545 0 4\n")
+put("P 34 932937 0 580 0 4\n")
+put("P 35 0d3136 90 560 0 0\n")
+put("P 36 ffb252 0 350 1700 0\n")
+put("P 37 ffe6a9 30 240 2450 0\n")
+put("P 38 40201b 200 420 0 0\n")
+put("P 39 103645 150 240 0 0\n")
+put("P 40 d84729 190 300 0 0\n")
+put("P 41 ff922c 180 300 0 0\n")
+put("P 42 167782 200 275 0 0\n")
+put("P 43 174359 290 270 0 0\n")
+put("P 44 070f1d 330 135 0 0\n")
+put("P 45 ffe8be 60 285 0 0\n")
+put("P 46 e76526 150 270 0 0\n")
+put("P 47 8d2a19 300 340 0 0\n")
+put("P 48 153050 470 170 0 0\n")
+put("P 49 328688 545 175 0 0\n")
+put("P 50 6ee8dc 120 210 1550 0\n")
+put("P 51 f9f0c3 100 190 4200 0\n")
+put("P 52 44212f 190 380 0 0\n")
+put("P 53 3b1a0b 100 400 0 0\n")
+put("P 54 0b2538 260 260 0 0\n")
+put("P 55 a12027 180 360 0 0\n")
+put("P 56 214049 10 680 0 2\n")
+put("P 57 eb4750 0 310 860 0\n")
+}
+fn panel(id,x,w){
+ box(id,24,pos(x,0,0),pos(w,57,1350))
+ for i in 0 .. 2 {
+  j=i*2-1
+  box(id,25,pos(x+j*(w-50),-66,0),pos(33,18,1310))
+  box(id,26,pos(x+j*(w-133),-73,0),pos(8,7,1130))
+  box(id,26,pos(x,-73,j*1130),pos(w-131,7,8))
+ }
+}
+fn wall(id){
+ box(id,23,pos(0,83,3700),pos(11400,70,5300))
+ for i in 0 .. 13 {panel(id,(i-6)*1700,850)}
+ box(id,24,pos(0,-90,1300),pos(11200,120,80))
+ box(id,26,pos(0,-210,1322),pos(11200,18,20))
+ box(id,25,pos(0,-70,-1160),pos(11200,98,125))
+ box(id,26,pos(0,-172,-1060),pos(11200,14,19))
+ box(id,24,pos(0,-95,5660),pos(11300,122,100))
+ box(id,26,pos(0,-215,5620),pos(11300,19,26))
+}
+fn shade(id){
+ roll(id,26,pos(0,0,0),pos(236,236,64))
+ roll(id,24,pos(0,-76,0),pos(170,170,40))
+ roll(id,26,pos(0,-302,0),pos(56,56,250))
+ cylinder(id,26,pos(0,-530,160),pos(76,76,310))
+ ball(id,27,pos(0,-530,72),pos(123,123,164))
+ start(id,"cone55",36) solid(pos(0,-530,634),pos(382,382,305),zero())
+ hoop(id,26,pos(0,-530,340),pos(380,380,350))
+ hoop(id,26,pos(0,-530,940),pos(215,215,310))
+ bead(id,37,pos(0,-530,349),160)
+ cylinder(id,26,pos(0,-530,-312),pos(12,12,275))
+ bead(id,27,pos(0,-530,-621),57)
+}
+fn drape(id,j){
+ box(id,30,pos(0,244,3200),pos(1340,126,3290))
+ for k in 0 .. 8 {
+  x=j*(k*330-1170)
+  c=28+k%2
+  start(id,"cone125",c) solid(pos(x,0,4300),pos(236,217,2380),pos(0,j*(k-6)*9,0))
+  start(id,"cone64",c) solid(pos(x,0,1020),pos(292,252,1015),pos(0,j*(6-k)*16,0))
+ }
+ box(id,26,pos(0,-214,2010),pos(1210,89,135))
+ for k in 0 .. 2{box(id,27,pos(0,-309,1938+144*k),pos(1210,14,13))}
+ roll(id,27,pos(-j*918,-330,2000),pos(142,142,60))
+ cylinder(id,26,pos(-j*918,-400,1700),pos(19,19,300))
+ start(id,"cone27",27) solid(pos(-j*918,-400,1280),pos(85,85,134),zero())
+}
+fn sun(id){
+ # The central wall clock. Hands move one full sweep with the episode.
+ for i in 0 .. 32 {
+  a=i*1125/10
+  start(id,"box",26) solid(pos(sn(a,1160),-62,cs(a,1160)),pos(14,21,395-125*(i%2)),pos(0,a,0))
+  if i%2==0{bead(id,27,pos(sn(a,1650),-63,cs(a,1650)),40)}
+ }
+ roll(id,24,pos(0,-86,0),pos(940,940,94))
+ trim(id,26,pos(0,-190,0),pos(858,858,715))
+ roll(id,35,pos(0,-196,0),pos(829,829,30))
+ trim(id,27,pos(0,-228,0),pos(730,730,195))
+ for i in 0 .. 12 {
+  a=i*300
+  start(id,"box",27) solid(pos(sn(a,615),-249,cs(a,615)),pos(19,12,63),pos(0,a,0))
+ }
+ bind(96,id,pos(0,-289,0))
+ box(96,27,pos(0,0,238),pos(18,20,340))
+ start(id,"box",27) solid(pos(-166,-261,89),pos(31,17,203),pos(0,-621,0))
+ bead(id,26,pos(0,-322,0),71)
+}
+fn matting(){
+ cylinder(0,31,pos(0,0,5),pos(5440,2600,13))
+ cylinder(0,33,pos(0,0,18),pos(5300,2510,4))
+ cylinder(0,34,pos(0,0,23),pos(5210,2460,4))
+ cylinder(0,33,pos(0,0,27),pos(4930,2230,3))
+ cylinder(0,31,pos(0,0,31),pos(4850,2170,3))
+ for i in 0 .. 64{
+  a=i*3600/64
+  start(0,"box",33) solid(pos(sn(a,5060),cs(a,2348),29),pos(47,47,3),pos(0,a+450,0))
+ }
+ for i in 0 .. 3 {
+  x=(i-1)*2310
+  r=1030
+  if i==1{r=700}
+  cylinder(0,33,pos(x,0,37),pos(r,r,3))
+  cylinder(0,32,pos(x,0,41),pos(r-36,r-36,3))
+  cylinder(0,31,pos(x,0,45),pos(r-104,r-104,2))
+  for k in 0 .. 2{
+   start(0,"box",33) solid(pos(x,0,53),pos(241,29,5),pos(0,0,450+k*900))
+  }
+ }
+}
+fn room(){
+ box(0,22,pos(0,-4200,-113),pos(12600,9220,113))
+ bind(100,0,pos(0,3430,1260)) wall(100)
+ bone(101,0,pos(0,-11700,1260),pos(0,0,1800)) wall(101)
+ bone(102,0,pos(-9770,-4120,1260),pos(0,0,900)) wall(102)
+ bone(103,0,pos(9770,-4120,1260),pos(0,0,-900)) wall(103)
+ for k in 0 .. 2{
+  j=k*2-1
+  bind(110+k,0,pos(j*4950,2640,0)) drape(110+k,j)
+  bind(112+k,0,pos(j*3400,3190,2810)) shade(112+k)
+  bind(114+k,101,pos(j*4930,-140,1430)) shade(114+k)
+  bind(116+k,102,pos(j*4130,-140,1520)) shade(116+k)
+  bind(118+k,103,pos(j*4130,-140,1520)) shade(118+k)
+ }
+ bind(95,0,pos(0,3350,3980)) sun(95)
+ # framed miniature portraits on the west wall
+ for k in 0 .. 4{
+  x=(2*k-3)*1040
+  box(102,26,pos(x,-120,2070),pos(734,66,770))
+  box(102,45,pos(x,-197,2070),pos(665,17,710))
+  box(102,35,pos(x,-220,2070),pos(588,18,633))
+  roll(102,26,pos(x,-247,2170),pos(350,350,32))
+  roll(102,35,pos(x+85,-289,2250),pos(309,309,14))
+  bead(102,27,pos(x+235,-291,2360),68)
+ }
+ matting()
+}

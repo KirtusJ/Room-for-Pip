@@ -1,0 +1,19 @@
+# Printer commands. D = card, source, slide, photochemical wash, ink, open, settle.
+fn printcard(f,j,source,end){
+ age=f-source
+ ink=e(age,8,15,1000)
+ if j==5{ink=e(age,16,26,1000)}
+ put("D ") n(j) n(source) n(1000-e(age,0,9,1000)) n(1000-e(age,0,12,1000))
+ n(ink) n(1000-e(f,2143,2159,1000)) nl(e(age,1,end-source,1000))
+}
+fn plates(f){
+ s=shot(f)
+ if s==1{
+  put("D 0 0 0 0 ") n(e(f,8,18,1000)-e(f,58,68,1000)) n(e(f,0,10,1000)) nl(e(f,12,59,1000))
+ }
+ if s==10{printcard(f,1,tick(330),tick(368))}
+ if s==22{printcard(f,2,tick(674),tick(707))}
+ if s==37{printcard(f,3,tick(1090),tick(1127))}
+ if s==52{printcard(f,4,tick(1580),tick(1624))}
+ if s==56{printcard(f,5,tick(1722),TOTAL)}
+}
