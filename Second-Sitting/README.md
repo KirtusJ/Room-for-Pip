@@ -1,5 +1,8 @@
 # Second Sitting · restored edition
 
+ 
+**Watch the release.** From this folder run `bash assemble.sh` on Linux or `.\assemble.ps1` in PowerShell. The four parts in print/ reconstruct Room-for-Pip-Second-Sitting.mp4 and the script checks its SHA-256. No rendering tools are needed.
+
 [Open the revised Blender scene](Second-Sitting.blend) in Blender 4.3.2. Jump to frame 1 and press Space. Its packed stereo track and all 60 timeline markers travel with the file. The scene opens at the fourth portrait, frame 3793.
 
 The red pointer now advances through four delay settings. It sticks after the fourth portrait and snaps back before the encore. The paper holds give 42 exposures back to the performances. The original five shutter instants and three-minute running time are unchanged.
@@ -26,3 +29,5 @@ The first check compiles the director, runs corruption controls, tests portrait 
 The Humboldt director emits the poses, lens settings and print instructions. Humboldt also generates the English captions and clears the subtitle default flag on the local FFmpeg output. The two caption programs are scoped to this film. Python drives the graphics bindings, optical printer and QA. Blender and Lattice are unnecessary for playback or rerendering.
 
 Pip-Lattice.json retains the original recovery index and adds linked checkpoints. Its earlier locks are reconstructed history. The file stores references and decisions. The source, scene and audio carry the actual work.
+
+[Read the fresh ACR and limitations](Review.md) · [Master checksum](master.sha256)

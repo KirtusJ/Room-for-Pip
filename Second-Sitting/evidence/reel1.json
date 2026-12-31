@@ -1,0 +1,9 @@
+{
+  "decoded_frames": 900,
+  "exposures": 450,
+  "mean_abs": 1.9438261574074072,
+  "max_abs_mean": 2.4425,
+  "worst_index": 3,
+  "hold_mean": 0.027949228395061726,
+  "hold_max": 0.11729166666666667
+}

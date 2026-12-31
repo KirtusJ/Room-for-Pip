@@ -1,0 +1,10 @@
+PASS 180 seconds. H.264 24 fps, AAC stereo at 48 kHz, captions off by default, five chapters.
+PASS 55 captions and timings round tripped.
+Decoded sample frames including potential codec padding 8640512
+shutter 396 best offset 0 samples
+shutter 809 best offset 0 samples
+shutter 1308 best offset 0 samples
+shutter 1896 best offset 0 samples
+shutter 2066 best offset 0 samples
+Full-length stereo cosine similarity 0.9997162222862244
+Integrated -16.7 LUFS. Peak -2.5 dBTP.

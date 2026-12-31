@@ -10,6 +10,7 @@ case "${1:-verify}" in
   "$H" make qa/exam.hum work/exam.hb
   python qa/mutations.py
   python qa/portraits.py
+  python qa/clearance.py
   "$H" make access/letters.hum work/letters.hb
   "$H" run work/letters.hb access/hearing.txt >work/cues.srt
   cmp work/cues.srt access/Room-for-Pip.en.srt
