@@ -8,3 +8,7 @@ __pycache__/
 .venv/
 *.lock
 /Room-for-Pip.mp4
+/Second-Sitting/Room-for-Pip-Second-Sitting.mp4
+/Second-Sitting/lib/
+/Second-Sitting/work/
+/Second-Sitting/out/

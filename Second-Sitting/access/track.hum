@@ -1,0 +1,51 @@
+# For the local FFmpeg MP4 layout. Only standard 32-bit sized boxes.
+fn size(s,p){
+ n=0
+ for j in 0 .. 4{n=256*n+s[p+j]}
+ if n<8 or p+n>len(s){stop("box size")}
+ return n
+}
+fn child(s,p,tag){
+ end=p+size(s,p)
+ p+=8
+ while p<end{
+  n=size(s,p)
+  if p+n>end{stop("parent")}
+  if s[p+4:p+8]==tag{return p}
+  p+=n
+ }
+ stop("missing box ",tag)
+}
+fn flag(s,k){
+ m=child(s,k,"mdia")
+ h=child(s,m,"hdlr")
+ kind=s[h+16:h+20]
+ if kind!="sbtl" and kind!="subt" and kind!="text"{return 0}
+ d=child(s,child(s,child(s,m,"minf"),"stbl"),"stsd")
+ if s[d+20:d+24]!="tx3g"{return 0}
+ return child(s,k,"tkhd")+11
+}
+fn main(s){
+ p=0 at=0
+ while p<len(s){
+  n=size(s,p)
+  if s[p+4:p+8]=="moov"{
+   k=p+8
+   while k<p+n{
+    z=size(s,k)
+    if k+z>p+n{stop("movie")}
+    if s[k+4:k+8]=="trak"{
+     a=flag(s,k)
+     if a>0{
+      if at!=0{stop("multiple captions")}
+      at=a
+     }
+    }
+    k+=z
+   }
+  }
+  p+=n
+ }
+ if at==0{stop("no caption track")}
+ put(s[0:at],s[at]-s[at]%2,s[at+1:len(s)])
+}

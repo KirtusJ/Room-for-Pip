@@ -1,0 +1,30 @@
+;FFMETADATA1
+title=Room for Pip — Second Sitting
+album=The Clockwork Court
+genre=Animated short
+comment=A wind-up film with Regent, the Empress and Pip. Animated with Humboldt and Emperor.
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=36833
+title=The sitting
+[CHAPTER]
+TIMEBASE=1/1000
+START=36833
+END=70667
+title=An invitation
+[CHAPTER]
+TIMEBASE=1/1000
+START=70667
+END=112667
+title=Just one more turn
+[CHAPTER]
+TIMEBASE=1/1000
+START=112667
+END=162417
+title=The Empress has an idea
+[CHAPTER]
+TIMEBASE=1/1000
+START=162417
+END=180000
+title=Encore

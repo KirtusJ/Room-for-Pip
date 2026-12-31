@@ -1,0 +1,10 @@
+fn main(){
+ paints() room() pip() apparatus() escapement()
+ a=regent() b=empress() c=photographer()
+ voices(a,b,c)
+ for f in 0 .. TOTAL{
+  camera(f)
+  royal(a,10,f) royal(b,30,f) little(c,f)
+  clockwork(f) selectdelay(f) plates(f)
+ }
+}

@@ -1,6 +1,5 @@
 $ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
-$out = Join-Path $PWD "Room-for-Pip.mp4"
+$out = Join-Path $PSScriptRoot "Room-for-Pip.mp4"
 $hash = "18136e91e0743a4018d47ecbfd7609d51ae86669703fcbf9eed89cf0bce71853"
 if (!(Test-Path $out)) {
     $temp = [System.IO.Path]::GetTempFileName()
@@ -8,7 +7,7 @@ if (!(Test-Path $out)) {
         $file = [System.IO.File]::OpenWrite($temp)
         try {
             foreach ($part in @("00", "01", "02")) {
-                $stream = [System.IO.File]::OpenRead((Join-Path $PWD "print/film.$part"))
+                $stream = [System.IO.File]::OpenRead((Join-Path $PSScriptRoot "print/film.$part"))
                 try { $stream.CopyTo($file) } finally { $stream.Dispose() }
             }
         } finally { $file.Dispose() }

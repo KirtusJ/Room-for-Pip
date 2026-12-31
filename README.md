@@ -6,17 +6,39 @@ A wind-up photographer has one small problem. How does he get into his own pictu
 
 [![The Clockwork Court](album/card1.jpg)](Room-for-Pip.png)
 
-[Poster](Room-for-Pip.png) · [Blender scene](Portrait-Room.blend) · [Captions](access/Room-for-Pip.en.srt)
+## Choose a screening
 
-## Watch the original cut
+| | [Premiere](Watch.html) | [Second Sitting](Watch-Second-Sitting.html) |
+|---|---|---|
+| Cut | The original performance, with a little longer to linger over the prints | Four closer looks at the timer, a spring that sticks and 3½ seconds returned to the acting |
+| Film | `Room-for-Pip.mp4` | `Second-Sitting/Room-for-Pip-Second-Sitting.mp4` |
+| English captions | [54 cues](access/Room-for-Pip.en.srt) | [55 cues](Second-Sitting/access/Room-for-Pip.en.srt) |
+| Blender | [Portrait Room](Portrait-Room.blend) · silent | [Second Sitting](Second-Sitting/Second-Sitting.blend) · packed stereo |
+| Production | [Original review](Review.md) · [Humboldt checks](Pip-Checks/) | [Studio](Second-Sitting/) · [Recovery review](Second-Sitting/Review.md) · [Lattice](Second-Sitting/Pip-Lattice.json) |
 
-Download the repository ZIP and extract it, or clone the repository. The complete 1080p film is stored in three lossless file parts to fit the upload transport. On Linux run **sh assemble.sh**. On Windows run **.\assemble.ps1** in PowerShell. On macOS run **cat print/film.0[012] > Room-for-Pip.mp4** from the repository root. Open **Room-for-Pip.mp4** or **Watch.html**. No rendering or transcoding is needed.
+Both cuts run three minutes. Listen for the same five shutters. Watch what Pip does with the time between them.
 
-This is the original cut. The source, generated animation records and release checks sit alongside it. For the later review, open **Pip-Final-ACR.html** locally. [Pip-Checks](Pip-Checks) contains the additional Humboldt tests.
+### Watch offline
 
-After cloning or downloading the repository, open **The-Album.html** for the cast, production story, five full-size photographs and contact sheets. It works offline. **Review.md** records the tests and limits. The album contains the ending.
+[Download both editions](https://github.com/KirtusJ/Room-for-Pip/archive/refs/heads/main.zip) and extract the ZIP, or clone this repository. GitHub displays the HTML source. Open the players locally after assembling the films.
 
-For optional captions in a browser, keep the MP4 next to **Watch.html** and open that page. Its built-in WebVTT track can be selected from the video controls even if the browser ignores MP4 timed text. Standalone SRT and WebVTT files are in **access/**.
+Run either or both commands below from the repository root. The scripts join the stored parts and verify each film without re-encoding it. You need no studio software to watch.
+
+| Platform | Premiere · 3 parts | Second Sitting · 4 parts |
+|---|---|---|
+| Linux | `sh assemble.sh` | `sh Second-Sitting/assemble.sh` |
+| Windows PowerShell | `.\assemble.ps1` | `.\Second-Sitting\assemble.ps1` |
+| macOS | `sh assemble.sh` | `sh Second-Sitting/assemble.sh` |
+
+Open **Watch.html** or **Watch-Second-Sitting.html** in the top folder. Switch editions above the picture. Each player carries its own English sound descriptions. You can also open either assembled MP4 directly. [Both film checksums](Films.sha256) identify the two prints.
+
+[Poster](Room-for-Pip.png) · [Pip’s album](The-Album.html) · [Premiere ACR](Pip-Final-ACR.html)
+
+The album contains the ending. Open it locally after the show for the original five photographs, cast and production notes.
+
+## Premiere studio
+
+The remaining instructions cover the original cut. For the revised director, release mix and tests, use the [Second Sitting guide](Second-Sitting/README.md).
 
 ## If you want to animate
 
@@ -45,6 +67,7 @@ Kirtus Justus created the Emperor family tools and the ACR framework. Humboldt v
 The tested environment was Linux x86-64, Bash, Python 3.12, FFmpeg and ffprobe 7.1.6 with libx264 and AAC, Mesa EGL with desktop OpenGL 4.3 and Blender 4.3.2. Blender is only needed to rebuild the working set. Run commands from the extracted folder in a clean workspace. If extraction removed the executable bit, restore it with `chmod +x Humboldt/humboldt`. Review third-party software before running it.
 
 ```sh
+sh assemble.sh
 sha256sum -c Files.sha256
 python -m venv .venv
 source .venv/bin/activate
@@ -53,7 +76,7 @@ bash replay.sh verify
 bash replay.sh sample
 ```
 
-The first command checks the unmodified package. The verification step regenerates the picture records, sound cues, stereo effects and checked binaries. It tests 11 damaged negatives and compares 11 build hashes. The sample step renders the 5.75-second flip and print insert to **out/Flip.mp4** without sound. A machine that already has NumPy and Pillow can install the two bundled CPython 3.12 Linux x86-64 renderer wheels offline instead of installing the full requirements file.
+The first command assembles the premiere. The second checks its files. The verification step regenerates the picture records, sound cues, stereo effects and checked binaries. It tests 11 damaged negatives and compares 11 build hashes. The sample step renders the 5.75-second flip and print insert to **out/Flip.mp4** without sound. A machine that already has NumPy and Pillow can install the two bundled CPython 3.12 Linux x86-64 renderer wheels offline instead of installing the full requirements file.
 
 ```sh
 python -m pip install --no-index --target lib wheels/*.whl
