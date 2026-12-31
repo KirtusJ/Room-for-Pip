@@ -1,0 +1,8 @@
+1665 sound events inside 4,320,000 sample frames
+Matched onsets to lower bill action within two exposures {20: 12, 40: 14, 60: 37}
+Camera  348 ->  396  |  lamps 5 4 3 2 1 0  |  sample 792000  |  print 397
+Camera  708 ->  809  |  lamps 5 4 3 2 1 0  |  sample 1618000  |  print 810
+Camera 1152 -> 1308  |  lamps 5 4 3 2 1 0  |  sample 2616000  |  print 1309
+Camera 1651 -> 1896  |  lamps 5 4 3 2 1 0  |  sample 3792000  |  print 1897
+Camera 2021 -> 2066  |  lamps 5 4 3 2 1 0  |  sample 4132000  |  print 2067
+PASS camera lamp sequences, press and shutter sound anchors, lens and print pointers

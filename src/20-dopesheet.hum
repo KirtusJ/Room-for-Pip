@@ -1,0 +1,136 @@
+# Authoring unit is 1/10 second. A frame is a pair of 24p exposures.
+const TOTAL = 2160
+const X = 0
+const Y = 1
+const Z = 2
+const FACE = 3
+const BEND = 4
+const ROLL = 5
+const NOD = 6
+const TILT = 7
+const LOOK = 8
+const LEFT = 9
+const RIGHT = 10
+const TALK = 11
+const GAZE = 12
+const UP = 13
+const LID = 14
+const KEY = 15
+const HAT = 16
+const HOP = 17
+const PACE = 18
+const SHAKE = 19
+const HATLIFT = 20
+const HATSPIN = 21
+const GLIDE = 22
+const FLUTTER = 23
+const SLOUCH = 24
+const CRANK = 25
+const SWING = 26
+const RETRACT = 27
+fn tick(t){return (t*6+2)/5}
+fn book(){
+ a=list(28)
+ for i in 0 .. len(a) {a[i]=bytes(8+4*(TOTAL+2))}
+ return a
+}
+fn at(ch,f){
+ if f>=get4(ch,0){return get8(ch,4)}
+ return signed(get4(ch,12+4*f),32)
+}
+fn writekey(ch,t,v,d){
+ f=tick(t)
+ last=get4(ch,0)
+ if last>f {stop("Key order ",decimal(last)," then ",decimal(f)," value ",decimal(v))}
+ start=maxv(last,tick(t-absval(d)))
+ prev=get8(ch,4)
+ for k in last .. start{set4(ch,12+k*4,prev&4294967295)}
+ for k in start .. f{
+  h=ease(k,start,f)
+  if d<0{h=lin(k,start,f)}
+  x=prev+(v-prev)*h/1000
+  set4(ch,12+k*4,x&4294967295)
+ }
+ set4(ch,0,f) set8(ch,4,v)
+}
+fn k(ch,t,v,d){writekey(ch,t,v,d)}
+fn hit(ch,t,v,d){old=get8(ch,4) k(ch,t,v,d) k(ch,t+absval(d),old,d)}
+fn blink(ch,t){k(ch,t,975,1) k(ch,t+1,975,1) k(ch,t+2,0,1)}
+fn pair(a,t,h,d){k(a[LEFT],t,h,d) k(a[RIGHT],t,h,d)}
+fn reset(a,t){k(a[NOD],t,0,3) k(a[TILT],t,0,3) k(a[LOOK],t,0,3)}
+fn run(a,t,d,stride){
+ k(a[PACE],t-d,0,0)
+ k(a[PACE],t,3600*stride,-d)
+ k(a[HOP],t-d+1,1,1) k(a[HOP],t,0,1)
+}
+fn placed(a,t,d,xy){k(a[X],t,xy[0],d) k(a[Y],t,xy[1],d)}
+fn initial(a,x,y,deg){
+ k(a[X],0,x,0) k(a[Y],0,y,0) k(a[FACE],0,deg,0) pair(a,0,94,0)
+}
+fn readpose(a,f){
+ values=list(len(a))
+ for i in 0 .. len(a){values[i]=at(a[i],f)}
+ return values
+}
+fn bob(a){return absval(wave(a[PACE]))*a[HOP]}
+fn bodypose(a,id,f){
+ p=pos(a[X],a[Y],a[Z]+bob(a)*48/1000)
+ p[0]+=sn(f*1310,a[SHAKE])
+ p[1]+=cs(f*1510,a[SHAKE]/2)
+ tilt=a[ROLL]+sn(a[PACE],52*a[HOP])+sn(f*1670,a[SHAKE]/2)
+ r=pos(a[BEND],tilt,a[FACE])
+ mag=1000
+ if id==30{mag=946}
+ if id==50{
+  # Rotate the airborne toy around its chest rather than its toes.
+  p[0]-=sn(tilt,880)*cs(a[FACE],1000)/1000
+  p[1]-=sn(tilt,880)*sn(a[FACE],1000)/1000
+  p[2]+=880-cs(tilt,880)+maxv(0,sn(a[BEND],273))
+ }
+ turn(id,p,r,pos(mag,mag,mag))
+}
+fn joints(a,id,f){
+ p=pos(0,0,-a[SLOUCH]+sn(f*48+id*14,8))
+ if id==50 {p[2]+=sn(f*72,6)}
+ pose(id+1,p,pos(0,0,0))
+ pitch=a[NOD]+sn(f*60+id*17,4)
+ tilt=a[TILT]+sn(f*978,a[SHAKE]/2)
+ angle(id+2,pitch,tilt,a[LOOK])
+ for i in 0 .. 2{
+  j=i*2-1
+  ext=a[LEFT+i]+sn(a[PACE],-j*49*a[HOP])+sn(771*f,a[FLUTTER])
+  angle(id+3+i,a[SWING]+sn(a[PACE],j*208*a[HOP]),-j*maxv(48,ext),j*a[RETRACT])
+ }
+ angle(id+5,a[CRANK],a[KEY],0)
+ for i in 0 .. 2{
+  j=i*2-1
+  turn(id+6+i,pos(a[GAZE],0,a[UP]),zero(),pos(1000,1000,maxv(55,1000-a[LID])))
+  l=maxv(0,sn(a[PACE],j*139*a[HOP]))
+  pose(id+8+i,pos(0,cs(a[PACE],j*156*a[HOP]),l),pos(-l,0,0))
+ }
+ pose(id+10,pos(0,0,-a[TALK]*2/3),pos(a[TALK],0,0))
+ angle(id+11,0,-a[KEY]*2,0)
+ pose(id+12,pos(0,0,a[HATLIFT]),pos(0,a[HAT],a[HATSPIN]))
+}
+fn royal(a,id,f){
+ state=readpose(a,f)
+ bodypose(state,id,f) joints(state,id,f)
+}
+fn little(a,f){
+ s=readpose(a,f)
+ s[X]+=e(-s[Y],5900,7250,210)
+ bodypose(s,50,f)
+ move(51,0,0,-s[SLOUCH]+sn(f*103,8))
+ angle(52,s[NOD],s[TILT]+sn(f*879,s[SHAKE]),s[LOOK])
+ for i in 0 .. 2{
+  j=i*2-1
+  ext=s[LEFT+i]+sn(s[PACE],-j*92*s[HOP])+sn(f*877,s[FLUTTER])
+  angle(53+i,s[SWING]+sn(s[PACE],j*271*s[HOP]),-j*maxv(15,ext),j*s[RETRACT])
+  turn(55+i,pos(s[GAZE],0,s[UP]),zero(),pos(1000,1000,maxv(55,1000-s[LID])))
+  l=maxv(0,sn(s[PACE],j*118*s[HOP]))
+  pose(57+i,pos(0,cs(s[PACE],j*120*s[HOP]),l),pos(-l,0,0))
+ }
+ angle(59,s[CRANK],s[KEY],0)
+ angle(60,s[TALK]*3,0,0)
+ pose(61,pos(0,0,s[HATLIFT]),pos(0,s[HAT],s[HATSPIN]))
+}

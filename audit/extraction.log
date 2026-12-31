@@ -1,0 +1,23 @@
+PASS  exposures=2160 shots=56 poses=96594 printer=385 voices=63 
+1665 sound events inside 4,320,000 sample frames
+Matched onsets to lower bill action within two exposures {20: 12, 40: 14, 60: 37}
+Camera  348 ->  396  |  lamps 5 4 3 2 1 0  |  sample 792000  |  print 397
+Camera  708 ->  809  |  lamps 5 4 3 2 1 0  |  sample 1618000  |  print 810
+Camera 1152 -> 1308  |  lamps 5 4 3 2 1 0  |  sample 2616000  |  print 1309
+Camera 1651 -> 1896  |  lamps 5 4 3 2 1 0  |  sample 3792000  |  print 1897
+Camera 2021 -> 2066  |  lamps 5 4 3 2 1 0  |  sample 4132000  |  print 2067
+PASS camera lamp sequences, press and shutter sound anchors, lens and print pointers
+work/negative: OK
+work/picture.hb: OK
+work/picture.eh: OK
+work/press.hb: OK
+work/press.eh: OK
+work/cues.hb: OK
+work/cues.eh: OK
+work/cues: OK
+work/sound.raw: OK
+work/exam.hb: OK
+work/exam.eh: OK
+bones 64 vertices 159908 triangles 273652 exposures 2160
+STAGE_OK 64 nodes 585 dimensions 3.8038245264715442e-06 max residual
+Clean sample from exposure 1289 through 1357. All 69 grayscale reference buffers matched. Sample duration 5.75 seconds, 138 frames.

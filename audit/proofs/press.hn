@@ -1,0 +1,167 @@
+# 3d86f37e5e5491e2a3073a3c8dba7a77dddbba3442da45225a10c3e8458b06be
+# ROOM FOR PIP | millimetres, tenths of a degree, 12 exposures per second.
+fn n(x){ put(decimal(x),32) }
+fn nl(x){ put(decimal(x),10) }
+fn triple(x,y,z){ n(x) n(y) n(z) }
+fn pos(x,y,z){ v=list(3) v[0]=x v[1]=y v[2]=z return v }
+fn emit(v){triple(v[0],v[1],v[2])}
+fn zero(){return pos(0,0,0)}
+fn unit(){return pos(1000,1000,1000)}
+fn bone(id,pa,xyz,rot){put("B ") n(id) n(pa) emit(xyz) emit(rot) put("1000 1000 1000\n")}
+fn bind(id,pa,xyz){bone(id,pa,xyz,zero())}
+fn start(id,shape,col){put("M ") n(id) put(shape,32) n(col)}
+fn solid(xyz,size,rot){ emit(xyz) emit(size) emit(rot) put(10) }
+fn box(id,c,p,s){start(id,"box",c) solid(p,s,zero())}
+fn ball(id,c,p,s){start(id,"ball",c) solid(p,s,zero())}
+fn bead(id,c,p,r){start(id,"ball14",c) solid(p,pos(r,r,r),zero())}
+fn cylinder(id,c,p,s){start(id,"cyl",c) solid(p,s,zero())}
+fn roll(id,c,p,s){start(id,"cyl",c) solid(p,s,pos(900,0,0))}
+fn trim(id,c,p,s){start(id,"ring6",c) solid(p,s,pos(900,0,0))}
+fn hoop(id,c,p,s){start(id,"ring6",c) solid(p,s,zero())}
+fn absval(x){if x<0{return -x}return x}
+fn minv(a,b){if a<b{return a}return b}
+fn maxv(a,b){if a>b{return a}return b}
+fn clamp(a,lo,hi){return maxv(lo,minv(hi,a))}
+fn wave(a){
+ a=((a%3600)+3600)%3600
+ flip=1
+ if a>=1800{a-=1800 flip=-1}
+ k=a*(1800-a)
+ return flip*4000*k/(4050000-k)
+}
+fn sn(a,r){return wave(a)*r/1000}
+fn cs(a,r){return wave(a+900)*r/1000}
+fn turn(id,p,r,k){put("T ") n(id) emit(p) emit(r) emit(k) put(10)}
+fn pose(id,p,r){turn(id,p,r,unit())}
+fn angle(id,x,y,z){pose(id,zero(),pos(x,y,z))}
+fn move(id,x,y,z){pose(id,pos(x,y,z),zero())}
+fn scale(id,x,y,z){turn(id,zero(),zero(),pos(x,y,z))}
+fn hide(id){move(id,0,0,-82000)}
+fn lin(t,a,b){return clamp((t-a)*1000/(b-a),0,1000)}
+fn ease(t,a,b){x=lin(t,a,b) return x*x*(3000-2*x)/1000000}
+fn e(t,a,b,h){return h*ease(t,a,b)/1000}
+fn pulse(t,at,half,amt){return amt*(1000-ease(absval(t-at),0,half))/1000}
+fn drift(t,a,b,h){return h*lin(t,a,b)/1000}
+fn arc(t,a,b,h){x=lin(t,a,b) return 4*h*x*(1000-x)/1000000}
+# Stereo optical sound printer. Arithmetic uses integers throughout.
+# The effects bus is 24,000 samples per second, 16-bit little endian stereo.
+const LAST=4320000
+fn bell(tau,u){
+ # A decaying resonator with time constant tau thousandths.
+ z=1000+u*1000/tau
+ return 1000000000/(z*z)
+}
+fn air(i,q){
+ # Attack, breath and release. Slightly different for each of the three reeds.
+ u=i*1000/q[4]
+ k=q[2]
+ sweep=e(u,45,806,1000)
+ f=k+(q[3]-k)*sweep/1000+arc(u,0,919,k/10)
+ f+=sn(i*9/10,k/31)+sn(i*3,k/123)
+ # Integrated sub-sample phase preserves the legato slide.
+ if k>=600{f=f*77/100}
+ if k>=400 and k<600{f=f*91/100}
+ q[6]+=f*3600
+ ph=q[6]/24000
+ env=e(u,0,148,1000)-e(u,474,1000,1000)
+ if k<400{
+  env=env*(878+sn(i*2,113))/1000
+  return env*(sn(ph,3132)+sn(ph*2+sn(i,210),1571)+sn(ph*3,827)+sn(ph*5,461)+sn(ph*7,145))/1000
+ }
+ if k<600{
+  return env*(sn(ph,2346)+sn(ph*2+201,1169)+sn(ph*4,502)+sn(ph*3,785))/1000
+ }
+ return env*(sn(ph,1855)+sn(ph*2+sn(i*2,230),510)+sn(ph*3,217)+sn(ph*4,98))/1000
+}
+fn impact(kind,phase,u,noise){
+ if kind==2{
+  a=sn(phase,421)+sn(phase*28/17,327)+sn(phase*34/11,164)
+  return (bell(182,u)*a+bell(92,u)*noise*13/10)/1000
+ }
+ if kind==3{
+  a=sn(phase,725)+sn(phase*14/9,339)+sn(phase*33/7,179)
+  return (bell(185,u)*a+bell(45,u)*noise)/1000
+ }
+ if kind==4{
+  a=sn(phase,622)+sn(phase*213/100,175)+sn(phase*993/1000,328)+sn(phase*372/100,94)
+  return a*bell(260,u)/1000
+ }
+ a=sn(phase+sn(u*7,104),728)+sn(phase*2,193)+sn(phase*3,163)
+ return a*(e(u,0,38,1000)-e(u,64,899,1000))/1000
+}
+fn stroke(i,q,noise,low){
+ id=q[0] u=i*1000/q[4]
+ phase=3600*i*q[2]/24000
+ val=0
+ if id<5 or id==8{
+  if id==3{phase+=phase*(1000-u)/3174}
+  val=impact(id,phase,u,noise)
+ }else if id==5{
+  val=(low*3+noise/9)*(arc(u,0,1000,822)+sn(i*6,76))/1000
+ }else if id==6{
+  a=phase*(1430-u)/1000+sn(i*2,790)+sn(i*13,182)
+  val=(sn(a,706)+sn(2*a,327)+sn(3*a,163)+low/2)*bell(496,u)/1000
+ }else if id==7{
+  a=phase*(1370-u/2)/1000
+  val=(sn(a,263)+sn(a*6,83)+sn(a*2,110)+low*(sn(a,2)+1)+noise/15)*arc(u,0,1000,904)/1000
+ }else if id==9{
+  a=phase*(1270-u/2)/1000
+  if q[2]<500{a=phase*(855+u)/1000}
+  val=(sn(a+sn(i*3,57),687)+sn(a*2,121)+low)*arc(u,0,1000,863)/1000
+ }else{stop("unknown effect")}
+ return val*q[3]/1000
+}
+fn addto(mix,k,sample){
+ set4(mix,k,(signed(get4(mix,k),32)+sample)&4294967295)
+}
+fn printcue(mix,q){
+ id=q[0] offset=q[1] seed=offset+113
+ pan=q[5] lo=0
+ if id==1{
+  if q[2]<400{pan=-183}
+  if q[2]>=400 and q[2]<600{pan=210}
+ }
+ if offset<0 or offset+q[4]>LAST or absval(pan)>1000{stop("cue outside reel")}
+ for i in 0 .. q[4]{
+  seed=(seed*16807)%2147483647
+  noise=seed%2001-1000
+  lo=(lo*9+noise)/10
+  val=0
+  if id==1{val=air(i,q)+lo*arc(i,0,q[4],950)/1000}
+  else{val=stroke(i,q,noise,lo)}
+  val=val*clamp(q[4]-i,0,168)/168
+  p=(offset+i)*8
+  addto(mix,p,val*(1000-pan)/1000)
+  addto(mix,p+4,val*(1000+pan)/1000)
+ }
+}
+fn main(sheet){
+ mix=bytes(LAST*8)
+ p=0
+ while p<len(sheet){
+  if sheet[p]!='S'{stop("missing S")}
+  p+=2
+  q=list(7) q[6]=0
+  for i in 0 .. 6{
+   sep=32 if i==5{sep=10}
+   end=find(sheet,sep,p)
+   q[i]=number(sheet[p:end])
+   p=end+1
+  }
+  printcue(mix,q)
+ }
+ # Early reflections on the opposite channel, followed by a damped tail.
+ out=bytes(LAST*4)
+ for i in 0 .. LAST*2{
+  v=signed(get4(mix,i*4),32)
+  if i>6107{
+   v+=signed(get2(out,2*(i-1483)),16)*13/100
+   v+=signed(get2(out,2*(i-2330)),16)*9/100
+   v+=signed(get2(out,2*(i-3931)),16)*7/100
+   v+=signed(get2(out,2*(i-6106)),16)*4/100
+  }
+  if absval(v)>32767{stop("mix over ",decimal(v)," at ",decimal(i))}
+  set2(out,i*2,v&65535)
+ }
+ return out
+}

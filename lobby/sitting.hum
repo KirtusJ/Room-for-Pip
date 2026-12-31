@@ -1,0 +1,27 @@
+# A separate publicity sitting. Two sitters, the photographer, and the apparatus.
+fn publicity(){
+ put("F 0 0 ") lens(pos(0,-14200,3840),pos(0,-1400,3164),673,6470)
+ a=readpose(regent(),1896) b=readpose(empress(),1896)
+ a[X]=-1510 a[Y]=101 a[FACE]=114 a[TILT]=92 a[NOD]=-15 a[LOOK]=66
+ b[X]=1510 b[Y]=101 b[FACE]=-106 b[TILT]=-138 b[NOD]=-35 b[LOOK]=-45
+ a[LEFT]=312 b[RIGHT]=392
+ a[RIGHT]=91 b[LEFT]=87
+ bodypose(a,10,0) joints(a,10,0)
+ bodypose(b,30,0) joints(b,30,0)
+ c=photographer()
+ k(c[X],1798,1030,0) k(c[Y],1798,-3340,0) k(c[Z],1798,0,0)
+ k(c[FACE],1798,-57,0) k(c[ROLL],1798,34,0)
+ k(c[TILT],1798,85,0) k(c[NOD],1798,-134,0) k(c[LOOK],1798,31,0)
+ k(c[LEFT],1798,975,0) k(c[RIGHT],1798,418,0)
+ k(c[HAT],1798,-52,0) k(c[HATLIFT],1798,0,0)
+ little(c,tick(1798))
+ turn(70,pos(-1090,4300,0),pos(0,0,1750),pos(702,702,702))
+ hide(72)
+ move(110,1620,0,0) move(111,-1620,0,0)
+ move(95,0,0,470)
+ angle(96,0,437,0)
+}
+fn main(){
+ paints() room() pip() apparatus()
+ publicity()
+}

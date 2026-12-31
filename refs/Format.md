@@ -1,0 +1,5 @@
+# Playback interface
+
+One Humboldt program writes the studio scene and complete exposure list to standard output. The scene uses P for a paint, B for a joint, M for a primitive. Joint 0 is the fixed floor. The two imported puppets are packed in royal.npz. Their coordinates are in Blender units. The numeric channels use 1000 units to the Blender unit, tenths of a degree, and scale 1000 for unity. Poses add translations and angles to the rest transform and multiply scale. There is no interpolation between exposure records.
+
+The graphics host evaluates the supplied transforms, lights and camera, renders shadows and focus, and passes RGB frames to the encoder. It accepts a physical lens in tenths of a millimetre using a 36 mm gate. The motion program owns staging, timing and the cut. The render host owns projection, materials, type rasterization, synthetic lens effects and encoding. Pre-existing royalty geometry is read once from the two Blender collections by puppets.py. The two turntables stay home.

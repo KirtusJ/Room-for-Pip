@@ -4,9 +4,13 @@ The Clockwork Court · Episode 01 · 180 seconds · 24 fps · 1920 × 1080
 
 A wind-up photographer has one small problem. How does he get into his own picture?
 
-[**Watch or download the original film**](https://github.com/KirtusJ/Room-for-Pip/raw/refs/heads/main/Room-for-Pip.mp4) · [Poster](Room-for-Pip.png) · [Blender scene](Portrait-Room.blend) · [Captions](access/Room-for-Pip.en.srt)
+[![The Clockwork Court](album/card1.jpg)](Room-for-Pip.png)
 
-[![The Clockwork Court](album/card1.jpg)](https://github.com/KirtusJ/Room-for-Pip/raw/refs/heads/main/Room-for-Pip.mp4)
+[Poster](Room-for-Pip.png) · [Blender scene](Portrait-Room.blend) · [Captions](access/Room-for-Pip.en.srt)
+
+## Watch the original cut
+
+Download the repository ZIP and extract it, or clone the repository. The complete 1080p film is stored in three lossless file parts to fit the upload transport. On Linux run **sh assemble.sh**. On Windows run **.\assemble.ps1** in PowerShell. On macOS run **cat print/film.0[012] > Room-for-Pip.mp4** from the repository root. Open **Room-for-Pip.mp4** or **Watch.html**. No rendering or transcoding is needed.
 
 This is the original cut. The source, generated animation records and release checks sit alongside it. For the later review, open **Pip-Final-ACR.html** locally. [Pip-Checks](Pip-Checks) contains the additional Humboldt tests.
 

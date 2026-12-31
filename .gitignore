@@ -1,0 +1,10 @@
+/lib
+/work/
+/out/
+/score.wav
+__pycache__/
+*.blend1
+*.pyc
+.venv/
+*.lock
+/Room-for-Pip.mp4

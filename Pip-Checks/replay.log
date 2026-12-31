@@ -1,0 +1,39 @@
+work/picture.hb: 23253 bytes
+3594936 work/negative
+  23253 work/picture.hb
+ 193175 work/picture.eh
+3811364 total
+work/cues.hb: 4017 bytes
+work/press.hb: 2713 bytes
+work/exam.hb: 1278 bytes
+PASS  exposures=2160 shots=56 poses=96594 printer=385 voices=63 
+Rejected drop last | humboldt: work/exam.hb stopped at offset 481: truncated or extended line 91: if id!=2159 or shot!=56 or voice!=63{stop("truncated or ex
+Rejected frame repeated | humboldt: work/exam.hb stopped at offset 989: frame sequence 210 line 52: if field(line,1)!=id{stop("frame sequence ",decimal(id))} 
+Rejected misplaced plate | humboldt: work/exam.hb stopped at offset 1094: incorrect still 1309 line 60: if n<0 or field(line,1)!=n or field(line,2)!=target(n){sto
+Rejected missing wing | humboldt: work/exam.hb stopped at offset 813: Pip 0 line 36: if j!=12 and keys[50+j]==0{stop("Pip ",decimal(id))} 
+Rejected zero scale | humboldt: work/exam.hb stopped at offset 941: scale line 47: if field(line,k)<1 or field(line,k)>1200{stop("scale")} 
+Rejected missed detent | humboldt: work/exam.hb stopped at offset 874: button 348 line 40: if pressframe(id)!=p{stop("button ",decimal(id))} 
+Rejected extra joint | humboldt: work/exam.hb stopped at offset 907: bad or duplicate joint 0 line 44: if j<1 or j>103 or keys[j]!=0{stop("bad or duplicate jo
+Rejected skipped shot | humboldt: work/exam.hb stopped at offset 1012: shot sequence line 54: if q<1 or q<shot or q>shot+1{stop("shot sequence")} 
+Rejected wild gain | humboldt: work/exam.hb stopped at offset 1136: printer range line 64: if k<0 or k>1000{stop("printer range")} 
+Rejected subframe voice | humboldt: work/exam.hb stopped at offset 426: speech not on exposure line 85: if field(line,2)%2000!=0{stop("speech not on exposure")} 
+Rejected invalid lens | humboldt: work/exam.hb stopped at offset 1056: lens line 55: if field(line,9)<150 or field(line,9)>1000 or field(line,10)<1 or field(li
+1665 sound events inside 4,320,000 sample frames
+Matched onsets to lower bill action within two exposures {20: 12, 40: 14, 60: 37}
+Camera  348 ->  396  |  lamps 5 4 3 2 1 0  |  sample 792000  |  print 397
+Camera  708 ->  809  |  lamps 5 4 3 2 1 0  |  sample 1618000  |  print 810
+Camera 1152 -> 1308  |  lamps 5 4 3 2 1 0  |  sample 2616000  |  print 1309
+Camera 1651 -> 1896  |  lamps 5 4 3 2 1 0  |  sample 3792000  |  print 1897
+Camera 2021 -> 2066  |  lamps 5 4 3 2 1 0  |  sample 4132000  |  print 2067
+PASS camera lamp sequences, press and shutter sound anchors, lens and print pointers
+work/negative: OK
+work/picture.hb: OK
+work/picture.eh: OK
+work/press.hb: OK
+work/press.eh: OK
+work/cues.hb: OK
+work/cues.eh: OK
+work/cues: OK
+work/sound.raw: OK
+work/exam.hb: OK
+work/exam.eh: OK

@@ -1,0 +1,1327 @@
+# 0db8435af48ad6dea6a24ad4621f39c85bc73f1a256f71d9fe0485a209319e28
+# ROOM FOR PIP | millimetres, tenths of a degree, 12 exposures per second.
+fn n(x){ put(decimal(x),32) }
+fn nl(x){ put(decimal(x),10) }
+fn triple(x,y,z){ n(x) n(y) n(z) }
+fn pos(x,y,z){ v=list(3) v[0]=x v[1]=y v[2]=z return v }
+fn emit(v){triple(v[0],v[1],v[2])}
+fn zero(){return pos(0,0,0)}
+fn unit(){return pos(1000,1000,1000)}
+fn bone(id,pa,xyz,rot){put("B ") n(id) n(pa) emit(xyz) emit(rot) put("1000 1000 1000\n")}
+fn bind(id,pa,xyz){bone(id,pa,xyz,zero())}
+fn start(id,shape,col){put("M ") n(id) put(shape,32) n(col)}
+fn solid(xyz,size,rot){ emit(xyz) emit(size) emit(rot) put(10) }
+fn box(id,c,p,s){start(id,"box",c) solid(p,s,zero())}
+fn ball(id,c,p,s){start(id,"ball",c) solid(p,s,zero())}
+fn bead(id,c,p,r){start(id,"ball14",c) solid(p,pos(r,r,r),zero())}
+fn cylinder(id,c,p,s){start(id,"cyl",c) solid(p,s,zero())}
+fn roll(id,c,p,s){start(id,"cyl",c) solid(p,s,pos(900,0,0))}
+fn trim(id,c,p,s){start(id,"ring6",c) solid(p,s,pos(900,0,0))}
+fn hoop(id,c,p,s){start(id,"ring6",c) solid(p,s,zero())}
+fn absval(x){if x<0{return -x}return x}
+fn minv(a,b){if a<b{return a}return b}
+fn maxv(a,b){if a>b{return a}return b}
+fn clamp(a,lo,hi){return maxv(lo,minv(hi,a))}
+fn wave(a){
+ a=((a%3600)+3600)%3600
+ flip=1
+ if a>=1800{a-=1800 flip=-1}
+ k=a*(1800-a)
+ return flip*4000*k/(4050000-k)
+}
+fn sn(a,r){return wave(a)*r/1000}
+fn cs(a,r){return wave(a+900)*r/1000}
+fn turn(id,p,r,k){put("T ") n(id) emit(p) emit(r) emit(k) put(10)}
+fn pose(id,p,r){turn(id,p,r,unit())}
+fn angle(id,x,y,z){pose(id,zero(),pos(x,y,z))}
+fn move(id,x,y,z){pose(id,pos(x,y,z),zero())}
+fn scale(id,x,y,z){turn(id,zero(),zero(),pos(x,y,z))}
+fn hide(id){move(id,0,0,-82000)}
+fn lin(t,a,b){return clamp((t-a)*1000/(b-a),0,1000)}
+fn ease(t,a,b){x=lin(t,a,b) return x*x*(3000-2*x)/1000000}
+fn e(t,a,b,h){return h*ease(t,a,b)/1000}
+fn pulse(t,at,half,amt){return amt*(1000-ease(absval(t-at),0,half))/1000}
+fn drift(t,a,b,h){return h*lin(t,a,b)/1000}
+fn arc(t,a,b,h){x=lin(t,a,b) return 4*h*x*(1000-x)/1000000}
+# Varnished plank floor. A pair of wine-red drapes. The gilt sun on the backcloth.
+fn paints(){
+put("P 22 824321 85 620 0 1\n")
+put("P 23 135052 40 700 0 2\n")
+put("P 24 4b2119 110 410 0 0\n")
+put("P 25 984c2b 100 410 0 0\n")
+put("P 26 c88a36 790 310 0 0\n")
+put("P 27 ffd580 620 255 0 0\n")
+put("P 28 701b26 50 660 0 3\n")
+put("P 29 af2731 60 560 0 3\n")
+put("P 30 421826 70 570 0 3\n")
+put("P 31 143746 60 630 0 4\n")
+put("P 32 275465 40 690 0 4\n")
+put("P 33 d79653 220 545 0 4\n")
+put("P 34 932937 0 580 0 4\n")
+put("P 35 0d3136 90 560 0 0\n")
+put("P 36 ffb252 0 350 1700 0\n")
+put("P 37 ffe6a9 30 240 2450 0\n")
+put("P 38 40201b 200 420 0 0\n")
+put("P 39 103645 150 240 0 0\n")
+put("P 40 d84729 190 300 0 0\n")
+put("P 41 ff922c 180 300 0 0\n")
+put("P 42 167782 200 275 0 0\n")
+put("P 43 174359 290 270 0 0\n")
+put("P 44 070f1d 330 135 0 0\n")
+put("P 45 ffe8be 60 285 0 0\n")
+put("P 46 e76526 150 270 0 0\n")
+put("P 47 8d2a19 300 340 0 0\n")
+put("P 48 153050 470 170 0 0\n")
+put("P 49 328688 545 175 0 0\n")
+put("P 50 6ee8dc 120 210 1550 0\n")
+put("P 51 f9f0c3 100 190 4200 0\n")
+put("P 52 44212f 190 380 0 0\n")
+put("P 53 3b1a0b 100 400 0 0\n")
+put("P 54 0b2538 260 260 0 0\n")
+put("P 55 a12027 180 360 0 0\n")
+put("P 56 214049 10 680 0 2\n")
+put("P 57 eb4750 0 310 860 0\n")
+}
+fn panel(id,x,w){
+ box(id,24,pos(x,0,0),pos(w,57,1350))
+ for i in 0 .. 2 {
+  j=i*2-1
+  box(id,25,pos(x+j*(w-50),-66,0),pos(33,18,1310))
+  box(id,26,pos(x+j*(w-133),-73,0),pos(8,7,1130))
+  box(id,26,pos(x,-73,j*1130),pos(w-131,7,8))
+ }
+}
+fn wall(id){
+ box(id,23,pos(0,83,3700),pos(11400,70,5300))
+ for i in 0 .. 13 {panel(id,(i-6)*1700,850)}
+ box(id,24,pos(0,-90,1300),pos(11200,120,80))
+ box(id,26,pos(0,-210,1322),pos(11200,18,20))
+ box(id,25,pos(0,-70,-1160),pos(11200,98,125))
+ box(id,26,pos(0,-172,-1060),pos(11200,14,19))
+ box(id,24,pos(0,-95,5660),pos(11300,122,100))
+ box(id,26,pos(0,-215,5620),pos(11300,19,26))
+}
+fn shade(id){
+ roll(id,26,pos(0,0,0),pos(236,236,64))
+ roll(id,24,pos(0,-76,0),pos(170,170,40))
+ roll(id,26,pos(0,-302,0),pos(56,56,250))
+ cylinder(id,26,pos(0,-530,160),pos(76,76,310))
+ ball(id,27,pos(0,-530,72),pos(123,123,164))
+ start(id,"cone55",36) solid(pos(0,-530,634),pos(382,382,305),zero())
+ hoop(id,26,pos(0,-530,340),pos(380,380,350))
+ hoop(id,26,pos(0,-530,940),pos(215,215,310))
+ bead(id,37,pos(0,-530,349),160)
+ cylinder(id,26,pos(0,-530,-312),pos(12,12,275))
+ bead(id,27,pos(0,-530,-621),57)
+}
+fn drape(id,j){
+ box(id,30,pos(0,244,3200),pos(1340,126,3290))
+ for k in 0 .. 8 {
+  x=j*(k*330-1170)
+  c=28+k%2
+  start(id,"cone125",c) solid(pos(x,0,4300),pos(236,217,2380),pos(0,j*(k-6)*9,0))
+  start(id,"cone64",c) solid(pos(x,0,1020),pos(292,252,1015),pos(0,j*(6-k)*16,0))
+ }
+ box(id,26,pos(0,-214,2010),pos(1210,89,135))
+ for k in 0 .. 2{box(id,27,pos(0,-309,1938+144*k),pos(1210,14,13))}
+ roll(id,27,pos(-j*918,-330,2000),pos(142,142,60))
+ cylinder(id,26,pos(-j*918,-400,1700),pos(19,19,300))
+ start(id,"cone27",27) solid(pos(-j*918,-400,1280),pos(85,85,134),zero())
+}
+fn sun(id){
+ # The central wall clock. Hands move one full sweep with the episode.
+ for i in 0 .. 32 {
+  a=i*1125/10
+  start(id,"box",26) solid(pos(sn(a,1160),-62,cs(a,1160)),pos(14,21,395-125*(i%2)),pos(0,a,0))
+  if i%2==0{bead(id,27,pos(sn(a,1650),-63,cs(a,1650)),40)}
+ }
+ roll(id,24,pos(0,-86,0),pos(940,940,94))
+ trim(id,26,pos(0,-190,0),pos(858,858,715))
+ roll(id,35,pos(0,-196,0),pos(829,829,30))
+ trim(id,27,pos(0,-228,0),pos(730,730,195))
+ for i in 0 .. 12 {
+  a=i*300
+  start(id,"box",27) solid(pos(sn(a,615),-249,cs(a,615)),pos(19,12,63),pos(0,a,0))
+ }
+ bind(96,id,pos(0,-289,0))
+ box(96,27,pos(0,0,238),pos(18,20,340))
+ start(id,"box",27) solid(pos(-166,-261,89),pos(31,17,203),pos(0,-621,0))
+ bead(id,26,pos(0,-322,0),71)
+}
+fn matting(){
+ cylinder(0,31,pos(0,0,5),pos(5440,2600,13))
+ cylinder(0,33,pos(0,0,18),pos(5300,2510,4))
+ cylinder(0,34,pos(0,0,23),pos(5210,2460,4))
+ cylinder(0,33,pos(0,0,27),pos(4930,2230,3))
+ cylinder(0,31,pos(0,0,31),pos(4850,2170,3))
+ for i in 0 .. 64{
+  a=i*3600/64
+  start(0,"box",33) solid(pos(sn(a,5060),cs(a,2348),29),pos(47,47,3),pos(0,a+450,0))
+ }
+ for i in 0 .. 3 {
+  x=(i-1)*2310
+  r=1030
+  if i==1{r=700}
+  cylinder(0,33,pos(x,0,37),pos(r,r,3))
+  cylinder(0,32,pos(x,0,41),pos(r-36,r-36,3))
+  cylinder(0,31,pos(x,0,45),pos(r-104,r-104,2))
+  for k in 0 .. 2{
+   start(0,"box",33) solid(pos(x,0,53),pos(241,29,5),pos(0,0,450+k*900))
+  }
+ }
+}
+fn room(){
+ box(0,22,pos(0,-4200,-113),pos(12600,9220,113))
+ bind(100,0,pos(0,3430,1260)) wall(100)
+ bone(101,0,pos(0,-11700,1260),pos(0,0,1800)) wall(101)
+ bone(102,0,pos(-9770,-4120,1260),pos(0,0,900)) wall(102)
+ bone(103,0,pos(9770,-4120,1260),pos(0,0,-900)) wall(103)
+ for k in 0 .. 2{
+  j=k*2-1
+  bind(110+k,0,pos(j*4950,2640,0)) drape(110+k,j)
+  bind(112+k,0,pos(j*3400,3190,2810)) shade(112+k)
+  bind(114+k,101,pos(j*3100,-140,1330)) shade(114+k)
+  bind(116+k,102,pos(j*4130,-140,1520)) shade(116+k)
+  bind(118+k,103,pos(j*4130,-140,1520)) shade(118+k)
+ }
+ bind(95,0,pos(0,3350,3980)) sun(95)
+ # framed miniature portraits on the west wall
+ for k in 0 .. 4{
+  x=(2*k-3)*1040
+  box(102,26,pos(x,-120,2070),pos(734,66,770))
+  box(102,45,pos(x,-197,2070),pos(665,17,710))
+  box(102,35,pos(x,-220,2070),pos(588,18,633))
+  roll(102,26,pos(x,-247,2170),pos(350,350,32))
+  roll(102,35,pos(x+85,-289,2250),pos(309,309,14))
+  bead(102,27,pos(x+235,-291,2360),68)
+ }
+ matting()
+}
+# Pip, the portrait photographer. Hinges are children of the chest.
+fn pip(){
+ bind(50,0,pos(0,0,0))
+ bind(51,50,pos(0,0,773))
+ ball(51,42,zero(),pos(582,484,632))
+ start(51,"ball44",40) solid(pos(0,-158,-13),pos(516,398,552),zero())
+ start(51,"ball40",41) solid(pos(0,-376,-42),pos(370,226,385),zero())
+ bind(52,51,pos(0,-75,600))
+ ball(52,43,zero(),pos(667,565,570))
+ start(52,"ball48",40) solid(pos(0,-203,-77),pos(609,399,483),zero())
+ for i in 0 .. 2{
+  j=2*i-1
+  ball(52,45,pos(j*237,-482,55),pos(263,195,284))
+  bind(55+i,52,pos(j*242,-669,45))
+  ball(55+i,44,zero(),pos(90,63,124))
+  bead(55+i,1,pos(-26,-56,53),22)
+  # Two round brass spectacles
+  trim(52,27,pos(j*246,-711,58),pos(226,226,383))
+  roll(52,26,pos(j*498,-485,50),pos(24,24,226))
+  bead(52,27,pos(j*489,-710,54),35)
+  bind(53+i,51,pos(j*518,0,150))
+  start(53+i,"ball",43) solid(pos(j*49,35,-220),pos(143,329,410),pos(185,0,0))
+  start(53+i,"ball",42) solid(pos(j*116,-3,-197),pos(110,262,317),pos(240,0,0))
+  start(53+i,"cyl",26) solid(pos(j*151,-4,-17),pos(99,99,55),pos(0,900,0))
+  start(53+i,"cyl",27) solid(pos(j*209,-4,-17),pos(49,49,21),pos(0,900,0))
+  bind(57+i,50,pos(j*249,-57,121))
+  cylinder(57+i,26,pos(0,44,128),pos(54,54,161))
+  ball(57+i,41,pos(0,-91,0),pos(212,306,113))
+  for k in 0 .. 2{ball(57+i,3,pos(82*(2*k-1),-278,-19),pos(100,164,80))}
+ }
+ box(52,27,pos(0,-719,55),pos(37,18,17))
+ ball(52,41,pos(0,-673,-139),pos(166,202,77))
+ bind(60,52,pos(0,-505,-224))
+ ball(60,46,pos(0,-150,0),pos(136,184,61))
+ ball(52,47,pos(0,-571,-207),pos(128,130,81))
+ # Enamel collar and bow
+ hoop(51,27,pos(0,0,278),pos(542,475,710))
+ for j in 0 .. 2{start(51,"ball",42) solid(pos((2*j-1)*129,-533,204),pos(146,68,98),pos(0,0,(2*j-1)*181))}
+ bead(51,27,pos(0,-595,204),71)
+ # Small blue cap with a brass button and two swept tail feathers
+ bone(61,52,pos(-79,62,464),pos(-75,-185,0))
+ cylinder(61,35,pos(0,0,15),pos(411,411,80))
+ cylinder(61,27,pos(0,0,68),pos(429,429,20))
+ ball(61,42,pos(0,0,137),pos(480,468,159))
+ ball(61,43,pos(0,-316,5),pos(338,267,55))
+ bead(61,26,pos(0,0,295),57)
+ for i in 0 .. 2 {
+  start(51,"ball",43-i) solid(pos((i*2-1)*97,439,-83),pos(126,377,88),pos(410+i*150,0,0))
+ }
+ bind(59,51,pos(0,406,143))
+ roll(59,26,pos(0,90,0),pos(146,146,103))
+ roll(59,27,pos(0,309,0),pos(51,51,201))
+ for k in 0 .. 2{
+  start(59,"ring22",26) solid(pos((k*2-1)*176,526,0),pos(156,156,156),pos(900,0,0))
+ }
+ bead(59,27,pos(0,519,0),65)
+}
+fn apparatus(){
+ # Cherrywood box, pleated bellows, brass rapid lens and an outsized red release.
+ bind(70,0,pos(0,-7580,0))
+ for i in 0 .. 2{
+  j=i*2-1
+  start(70,"box",25) solid(pos(j*370,0,612),pos(69,76,646),pos(0,-j*192,0))
+  start(70,"box",26) solid(pos(j*558,0,68),pos(83,92,64),pos(0,-j*192,0))
+ }
+ start(70,"box",24) solid(pos(0,-246,606),pos(73,74,639),pos(-182,0,0))
+ box(70,26,pos(0,0,1150),pos(467,316,70))
+ box(70,24,pos(0,0,1607),pos(830,454,438))
+ box(70,25,pos(0,0,1607),pos(766,465,375))
+ for i in 0 .. 2{
+  j=i*2-1
+  box(70,26,pos(j*736,0,1607),pos(32,495,470))
+  box(70,27,pos(0,0,1607+j*425),pos(839,488,16))
+  for k in 0 .. 2{
+   bead(70,27,pos(j*734,502,1607+(k*2-1)*352),37)
+  }
+ }
+ bind(71,70,pos(0,470,1607))
+ for k in 0 .. 6{
+  r=357-13*k
+  box(71,44,pos(0,k*66,0),pos(r,27,r))
+  box(71,52,pos(0,k*66+32,0),pos(r-25,12,r-25))
+ }
+ roll(71,26,pos(0,422,0),pos(300,300,99))
+ roll(71,27,pos(0,516,0),pos(317,317,27))
+ roll(71,44,pos(0,550,0),pos(264,264,17))
+ roll(71,49,pos(0,571,0),pos(227,227,12))
+ roll(71,48,pos(0,586,0),pos(184,184,10))
+ roll(71,44,pos(0,597,0),pos(151,151,9))
+ bead(71,1,pos(55,619,90),46)
+ bead(71,1,pos(112,617,22),16)
+ # Reflector and bulb
+ cylinder(70,26,pos(-624,0,2328),pos(53,53,286))
+ roll(70,26,pos(-622,26,2601),pos(422,422,100))
+ roll(70,45,pos(-622,138,2601),pos(368,368,21))
+ trim(70,27,pos(-622,177,2601),pos(376,376,422))
+ bead(70,36,pos(-622,204,2601),191)
+ bind(72,70,pos(-622,210,2601))
+ bead(72,51,zero(),222)
+ box(70,26,pos(687,0,1065),pos(83,143,137))
+ start(70,"cyl",44) solid(pos(782,0,976),pos(156,156,60),pos(0,900,0))
+ bind(73,70,pos(944,0,976))
+ start(73,"cyl",55) solid(zero(),pos(141,141,112),pos(0,900,0))
+ start(73,"cyl",57) solid(pos(111,0,0),pos(122,122,20),pos(0,900,0))
+ box(70,35,pos(155,101,2190),pos(620,130,149))
+ for k in 0 .. 5{
+  x=610-k*229
+  roll(70,26,pos(x,252,2190),pos(99,99,36))
+  roll(70,44,pos(x,291,2190),pos(77,77,22))
+  bind(74+k,70,pos(x,326,2190))
+  ball(74+k,50,zero(),pos(73,47,73))
+ }
+ maker()
+ # Reel on the rear of the plate holder
+ box(70,44,pos(0,-481,1599),pos(511,45,309))
+ box(70,25,pos(0,-538,1599),pos(464,22,265))
+ for k in 0 .. 2{roll(70,26,pos(277*(k*2-1),-605,1600),pos(140,140,70))}
+}
+# A brass maker’s plate below the bellows. The viewer reads toward minus X.
+fn maker(){
+ box(70,26,pos(0,377,992),pos(453,45,151))
+ box(70,35,pos(0,426,992),pos(437,6,135))
+ for i in 0 .. 2{
+  x=215-i*430
+  roll(70,27,pos((i*2-1)*395,444,992),pos(19,19,12))
+  box(70,27,pos(x+60,446,992),pos(21,14,96))
+  box(70,27,pos(x+14,446,1070),pos(58,14,18))
+  box(70,27,pos(x+14,446,980),pos(58,14,18))
+  box(70,27,pos(x-43,446,1026),pos(20,14,57))
+  box(70,27,pos(0,446,992+(2*i-1)*79),pos(49,14,17))
+ }
+ box(70,27,pos(0,446,992),pos(19,14,93))
+}
+# Authoring unit is 1/10 second. A frame is a pair of 24p exposures.
+const TOTAL = 2160
+const X = 0
+const Y = 1
+const Z = 2
+const FACE = 3
+const BEND = 4
+const ROLL = 5
+const NOD = 6
+const TILT = 7
+const LOOK = 8
+const LEFT = 9
+const RIGHT = 10
+const TALK = 11
+const GAZE = 12
+const UP = 13
+const LID = 14
+const KEY = 15
+const HAT = 16
+const HOP = 17
+const PACE = 18
+const SHAKE = 19
+const HATLIFT = 20
+const HATSPIN = 21
+const GLIDE = 22
+const FLUTTER = 23
+const SLOUCH = 24
+const CRANK = 25
+const SWING = 26
+const RETRACT = 27
+fn tick(t){return (t*6+2)/5}
+fn book(){
+ a=list(28)
+ for i in 0 .. len(a) {a[i]=bytes(8+4*(TOTAL+2))}
+ return a
+}
+fn at(ch,f){
+ if f>=get4(ch,0){return get8(ch,4)}
+ return signed(get4(ch,12+4*f),32)
+}
+fn writekey(ch,t,v,d){
+ f=tick(t)
+ last=get4(ch,0)
+ if last>f {stop("Key order ",decimal(last)," then ",decimal(f)," value ",decimal(v))}
+ start=maxv(last,tick(t-absval(d)))
+ prev=get8(ch,4)
+ for k in last .. start{set4(ch,12+k*4,prev&4294967295)}
+ for k in start .. f{
+  h=ease(k,start,f)
+  if d<0{h=lin(k,start,f)}
+  x=prev+(v-prev)*h/1000
+  set4(ch,12+k*4,x&4294967295)
+ }
+ set4(ch,0,f) set8(ch,4,v)
+}
+fn k(ch,t,v,d){writekey(ch,t,v,d)}
+fn hit(ch,t,v,d){old=get8(ch,4) k(ch,t,v,d) k(ch,t+absval(d),old,d)}
+fn blink(ch,t){k(ch,t,975,1) k(ch,t+1,975,1) k(ch,t+2,0,1)}
+fn pair(a,t,h,d){k(a[LEFT],t,h,d) k(a[RIGHT],t,h,d)}
+fn reset(a,t){k(a[NOD],t,0,3) k(a[TILT],t,0,3) k(a[LOOK],t,0,3)}
+fn run(a,t,d,stride){
+ k(a[PACE],t-d,0,0)
+ k(a[PACE],t,3600*stride,-d)
+ k(a[HOP],t-d+1,1,1) k(a[HOP],t,0,1)
+}
+fn placed(a,t,d,xy){k(a[X],t,xy[0],d) k(a[Y],t,xy[1],d)}
+fn initial(a,x,y,deg){
+ k(a[X],0,x,0) k(a[Y],0,y,0) k(a[FACE],0,deg,0) pair(a,0,94,0)
+}
+fn readpose(a,f){
+ values=list(len(a))
+ for i in 0 .. len(a){values[i]=at(a[i],f)}
+ return values
+}
+fn bob(a){return absval(wave(a[PACE]))*a[HOP]}
+fn bodypose(a,id,f){
+ p=pos(a[X],a[Y],a[Z]+bob(a)*48/1000)
+ p[0]+=sn(f*1310,a[SHAKE])
+ p[1]+=cs(f*1510,a[SHAKE]/2)
+ tilt=a[ROLL]+sn(a[PACE],52*a[HOP])+sn(f*1670,a[SHAKE]/2)
+ r=pos(a[BEND],tilt,a[FACE])
+ mag=1000
+ if id==30{mag=946}
+ if id==50{
+  # Rotate the airborne toy around its chest rather than its toes.
+  p[0]-=sn(tilt,880)*cs(a[FACE],1000)/1000
+  p[1]-=sn(tilt,880)*sn(a[FACE],1000)/1000
+  p[2]+=880-cs(tilt,880)+maxv(0,sn(a[BEND],273))
+ }
+ turn(id,p,r,pos(mag,mag,mag))
+}
+fn joints(a,id,f){
+ p=pos(0,0,-a[SLOUCH]+sn(f*48+id*14,8))
+ if id==50 {p[2]+=sn(f*72,6)}
+ pose(id+1,p,pos(0,0,0))
+ pitch=a[NOD]+sn(f*60+id*17,4)
+ tilt=a[TILT]+sn(f*978,a[SHAKE]/2)
+ angle(id+2,pitch,tilt,a[LOOK])
+ for i in 0 .. 2{
+  j=i*2-1
+  ext=a[LEFT+i]+sn(a[PACE],-j*49*a[HOP])+sn(771*f,a[FLUTTER])
+  angle(id+3+i,a[SWING]+sn(a[PACE],j*208*a[HOP]),-j*maxv(48,ext),j*a[RETRACT])
+ }
+ angle(id+5,a[CRANK],a[KEY],0)
+ for i in 0 .. 2{
+  j=i*2-1
+  turn(id+6+i,pos(a[GAZE],0,a[UP]),zero(),pos(1000,1000,maxv(55,1000-a[LID])))
+  l=maxv(0,sn(a[PACE],j*139*a[HOP]))
+  pose(id+8+i,pos(0,cs(a[PACE],j*156*a[HOP]),l),pos(-l,0,0))
+ }
+ pose(id+10,pos(0,0,-a[TALK]*2/3),pos(a[TALK],0,0))
+ angle(id+11,0,-a[KEY]*2,0)
+ pose(id+12,pos(0,0,a[HATLIFT]),pos(0,a[HAT],a[HATSPIN]))
+}
+fn royal(a,id,f){
+ state=readpose(a,f)
+ bodypose(state,id,f) joints(state,id,f)
+}
+fn little(a,f){
+ s=readpose(a,f)
+ s[X]+=e(-s[Y],5900,7250,210)
+ bodypose(s,50,f)
+ move(51,0,0,-s[SLOUCH]+sn(f*103,8))
+ angle(52,s[NOD],s[TILT]+sn(f*879,s[SHAKE]),s[LOOK])
+ for i in 0 .. 2{
+  j=i*2-1
+  ext=s[LEFT+i]+sn(s[PACE],-j*92*s[HOP])+sn(f*877,s[FLUTTER])
+  angle(53+i,s[SWING]+sn(s[PACE],j*271*s[HOP]),-j*maxv(15,ext),j*s[RETRACT])
+  turn(55+i,pos(s[GAZE],0,s[UP]),zero(),pos(1000,1000,maxv(55,1000-s[LID])))
+  l=maxv(0,sn(s[PACE],j*118*s[HOP]))
+  pose(57+i,pos(0,cs(s[PACE],j*120*s[HOP]),l),pos(-l,0,0))
+ }
+ angle(59,s[CRANK],s[KEY],0)
+ angle(60,s[TALK]*3,0,0)
+ pose(61,pos(0,0,s[HATLIFT]),pos(0,s[HAT],s[HATSPIN]))
+}
+# Regent. His first instinct is always to apply more torque.
+fn regent(){
+ a=book()
+ initial(a,-2310,0,65) k(a[Z],0,46,0)
+ k(a[KEY],765,4360,-765)
+ # He holds the smile until he suspects his crown.
+ k(a[LOOK],97,215,4) k(a[GAZE],96,25,2)
+ k(a[NOD],122,121,6)
+ k(a[LOOK],152,92,6)
+ hit(a[NOD],171,246,4) hit(a[NOD],181,215,3)
+ k(a[TILT],191,-32,5)
+ k(a[UP],196,44,1) k(a[GAZE],196,-17,1)
+ k(a[HAT],202,-119,5)
+ k(a[TILT],210,161,7) k(a[LOOK],210,-83,6)
+ k(a[NOD],216,250,3) k(a[NOD],218,-176,2) k(a[NOD],223,0,5)
+ k(a[TILT],221,0,4) k(a[HATLIFT],219,170,2) k(a[HATLIFT],222,0,3)
+ k(a[HAT],221,96,4) k(a[HAT],224,55,3)
+ k(a[UP],229,0,2) k(a[GAZE],229,35,2) k(a[LOOK],234,310,4)
+ k(a[LOOK],268,-70,6) k(a[GAZE],269,0,2)
+ k(a[RIGHT],269,330,4) k(a[RIGHT],278,94,7)
+ k(a[BEND],309,-26,4)
+ pair(a,321,154,6) k(a[NOD],321,-40,5)
+ # The Empress is pointing at something. He thinks it is him.
+ k(a[BEND],382,0,4) k(a[LOOK],405,110,5)
+ k(a[NOD],419,110,6)
+ k(a[LOOK],456,480,4) k(a[TILT],464,128,5)
+ k(a[GAZE],456,34,3)
+ k(a[RIGHT],477,475,5) k(a[RIGHT],481,321,4)
+ k(a[LOOK],493,99,6) k(a[TILT],493,0,5)
+ k(a[GAZE],496,14,3)
+ k(a[RIGHT],509,982,6) hit(a[RIGHT],515,1260,3) hit(a[RIGHT],521,1280,3)
+ k(a[RIGHT],536,122,8)
+ hit(a[NOD],530,261,3)
+ k(a[NOD],591,47,5)
+ k(a[LOOK],620,223,8) k(a[NOD],642,143,11)
+ k(a[TILT],661,137,6)
+ pair(a,673,187,3)
+ k(a[NOD],724,195,6)
+ k(a[LOOK],735,576,4) k(a[GAZE],733,34,2)
+ k(a[TILT],741,-96,5)
+ hit(a[LEFT],749,536,6) hit(a[RIGHT],749,536,6)
+ k(a[LOOK],755,65,4) k(a[TILT],755,0,4)
+ k(a[FACE],758,191,4) k(a[NOD],762,37,3)
+ # He walks across to the winding key, from the left side of the rug.
+ placed(a,802,44,pos(-514,-5220,0)) run(a,802,44,5)
+ k(a[Z],784,0,5) k(a[FACE],803,0,8)
+ k(a[KEY],804,7150,-39)
+ k(a[LOOK],804,397,4) k(a[NOD],806,243,6)
+ k(a[GAZE],803,37,2) k(a[UP],803,-34,2)
+ k(a[RIGHT],811,519,6)
+ k(a[SWING],812,-60,4)
+ k(a[LEFT],817,430,4)
+ # Ratchet three times, then far too enthusiastically.
+ for i in 0 .. 3{
+  t=818+i*12
+  k(a[RIGHT],t,301,5) k(a[RIGHT],t+6,683,6)
+  k(a[ROLL],t,52,5) k(a[ROLL],t+6,-21,6)
+  hit(a[NOD],t+1,294,3)
+ }
+ for i in 0 .. 5{
+  t=851+i*5
+  k(a[RIGHT],t,303,2) k(a[RIGHT],t+2,685,2)
+  k(a[ROLL],t,59,2) k(a[ROLL],t+2,-28,2)
+ }
+ k(a[RIGHT],879,313,4)
+ k(a[LOOK],884,531,3) k(a[UP],884,0,2)
+ pair(a,890,980,3) k(a[NOD],891,-161,3)
+ k(a[Z],891,200,3) k(a[Z],895,0,4)
+ k(a[ROLL],891,-99,2) k(a[ROLL],897,0,6)
+ k(a[SWING],897,0,5)
+ k(a[FACE],900,1890,7) k(a[LOOK],900,-85,6)
+ k(a[NOD],901,66,5) k(a[GAZE],901,4,2)
+ pair(a,904,216,4)
+ placed(a,932,32,pos(-2310,0,0)) run(a,932,32,6)
+ k(a[Z],921,46,4)
+ k(a[FACE],938,3665,7)
+ k(a[KEY],935,12570,-56)
+ hit(a[BEND],939,155,3) hit(a[HAT],943,-108,4)
+ k(a[LOOK],944,117,4) k(a[NOD],942,13,3)
+ k(a[TILT],956,54,5)
+ k(a[KEY],1323,14680,-385)
+ # Watching the path of the rocket.
+ k(a[LOOK],994,225,5) k(a[NOD],997,105,5)
+ k(a[GAZE],1000,39,2)
+ k(a[LOOK],1014,570,10) k(a[NOD],1017,290,6)
+ k(a[LOOK],1030,787,7) k(a[NOD],1030,213,3)
+ k(a[LOOK],1048,504,8) k(a[NOD],1048,137,5)
+ k(a[LOOK],1062,390,5) k(a[NOD],1065,-175,6)
+ pair(a,1066,680,3)
+ k(a[UP],1065,36,3)
+ k(a[TILT],1081,-170,7)
+ k(a[NOD],1090,-69,6)
+ k(a[NOD],1148,328,6) k(a[LOOK],1149,560,6)
+ k(a[UP],1147,-36,2)
+ k(a[TILT],1158,-35,6)
+ pair(a,1161,95,9)
+ k(a[LOOK],1210,323,12) k(a[NOD],1211,281,8)
+ k(a[GAZE],1211,23,3)
+ k(a[LOOK],1254,733,5) k(a[UP],1252,2,2)
+ k(a[NOD],1255,10,6) k(a[GAZE],1255,37,2)
+ k(a[TILT],1268,134,5)
+ hit(a[NOD],1291,226,5)
+ k(a[LOOK],1312,88,6) k(a[GAZE],1311,10,2)
+ k(a[TILT],1310,6,5)
+ k(a[NOD],1344,136,7)
+ k(a[LOOK],1400,237,12)
+ # For the last exposure they step off their own marks.
+ k(a[LOOK],1447,480,6) k(a[NOD],1448,199,5)
+ k(a[FACE],1455,3743,4)
+ placed(a,1493,36,pos(-1550,-1300,0)) run(a,1493,36,3)
+ k(a[Z],1493,46,6)
+ k(a[KEY],1495,17100,-38)
+ k(a[FACE],1502,3683,6)
+ k(a[LOOK],1506,350,6)
+ k(a[NOD],1507,246,6)
+ k(a[TILT],1528,108,7)
+ k(a[LOOK],1540,-46,7)
+ k(a[GAZE],1540,0,3) k(a[UP],1541,0,3)
+ k(a[NOD],1545,39,8) k(a[TILT],1559,87,6)
+ k(a[LEFT],1550,424,7) k(a[RIGHT],1551,101,6)
+ k(a[ROLL],1560,54,6)
+ k(a[SLOUCH],1560,82,7)
+ k(a[KEY],1798,18223,-291)
+ k(a[LOOK],1650,250,7) k(a[NOD],1652,237,6)
+ k(a[ROLL],1657,11,6) k(a[SLOUCH],1657,0,5)
+ hit(a[NOD],1665,103,4)
+ k(a[LOOK],1699,44,3) k(a[NOD],1702,-43,4)
+ k(a[TILT],1706,-92,4)
+ k(a[HAT],1710,-195,4)
+ k(a[LEFT],1718,955,5)
+ k(a[UP],1711,38,1)
+ for i in 0 .. 15{blink(a[LID],regblink(i))}
+ return a
+}
+fn regblink(i){
+ if i==0{return 107} if i==1{return 186} if i==2{return 215}
+ if i==3{return 259} if i==4{return 386} if i==5{return 470}
+ if i==6{return 613} if i==7{return 727} if i==8{return 796}
+ if i==9{return 889} if i==10{return 946} if i==11{return 1154}
+ if i==12{return 1277} if i==13{return 1514} return 1678
+}
+# The Empress notices what is missing first. Her first and last invitations rhyme.
+fn empress(){
+ a=book()
+ initial(a,2310,0,-71) k(a[Z],0,46,0)
+ k(a[KEY],1440,-10800,-1440)
+ k(a[LOOK],85,-54,5) k(a[NOD],111,101,6)
+ k(a[TILT],123,60,6)
+ k(a[LOOK],145,101,5)
+ k(a[GAZE],181,-30,2)
+ k(a[LOOK],206,-369,5) k(a[TILT],212,-71,6)
+ k(a[NOD],221,-85,4) k(a[UP],219,37,2)
+ k(a[UP],233,0,3) k(a[NOD],236,10,6)
+ k(a[LOOK],240,-424,4) k(a[TILT],243,121,3)
+ k(a[LOOK],248,-342,3) k(a[LOOK],251,-481,3)
+ k(a[LOOK],254,-365,3) k(a[LOOK],257,-441,3)
+ k(a[LEFT],258,384,4)
+ k(a[GAZE],263,5,2)
+ k(a[TILT],269,-48,6) k(a[LOOK],270,21,6)
+ k(a[LEFT],278,105,7)
+ pair(a,316,214,9)
+ k(a[NOD],319,-67,5)
+ k(a[ROLL],319,-46,5)
+ k(a[NOD],385,86,6)
+ k(a[ROLL],394,0,5)
+ k(a[LOOK],407,76,5)
+ k(a[TILT],423,-144,6)
+ k(a[UP],437,-38,3)
+ k(a[LOOK],441,-555,6)
+ k(a[NOD],444,295,6)
+ k(a[LEFT],448,610,5)
+ k(a[GAZE],458,-29,3)
+ k(a[UP],469,0,3)
+ k(a[NOD],470,87,6)
+ k(a[LOOK],470,52,6)
+ k(a[TILT],470,85,5)
+ k(a[GAZE],471,16,2)
+ invite(a,473)
+ k(a[LEFT],510,125,6)
+ hit(a[NOD],521,218,4) hit(a[NOD],532,202,4)
+ k(a[LOOK],546,12,5)
+ k(a[TILT],558,-60,6)
+ k(a[LEFT],590,271,6)
+ k(a[LOOK],630,-29,8) k(a[NOD],637,176,12)
+ k(a[UP],642,-28,2)
+ k(a[TILT],655,-163,6)
+ k(a[LEFT],663,578,6)
+ k(a[RIGHT],666,397,5)
+ k(a[LOOK],727,-589,6)
+ k(a[NOD],731,0,6)
+ k(a[UP],731,7,2) k(a[GAZE],731,-27,2)
+ k(a[TILT],742,117,6)
+ pair(a,756,85,6)
+ k(a[LOOK],788,-305,16)
+ k(a[NOD],801,159,12)
+ k(a[TILT],817,-51,5)
+ k(a[LEFT],841,520,6)
+ k(a[LEFT],863,1032,6)
+ k(a[RIGHT],873,614,8)
+ for i in 0 .. 3{
+  t=862+i*9
+  k(a[LOOK],t,-138,3) k(a[LOOK],t+4,-382,4)
+ }
+ k(a[LOOK],891,128,5)
+ k(a[NOD],892,-95,3)
+ pair(a,901,188,6)
+ k(a[TILT],914,-132,4)
+ k(a[LOOK],928,-591,8)
+ k(a[LOOK],942,-601,5)
+ k(a[GAZE],950,21,2)
+ k(a[NOD],952,136,6) k(a[LOOK],958,26,5)
+ k(a[LOOK],1005,-35,5)
+ k(a[TILT],1008,32,6)
+ k(a[UP],1014,-31,3)
+ k(a[NOD],1017,229,8)
+ k(a[LOOK],1023,-597,8) k(a[GAZE],1022,-32,2)
+ k(a[LOOK],1036,-794,7)
+ k(a[NOD],1046,124,5) k(a[LOOK],1054,-463,10)
+ k(a[NOD],1069,-142,9)
+ k(a[TILT],1077,163,6) k(a[UP],1066,38,3)
+ pair(a,1074,564,5)
+ k(a[NOD],1090,-55,6)
+ k(a[NOD],1149,324,6)
+ k(a[UP],1147,-37,3) k(a[TILT],1154,45,6)
+ pair(a,1162,109,8)
+ k(a[LOOK],1170,-562,6)
+ k(a[NOD],1203,224,8) k(a[TILT],1214,157,7)
+ k(a[UP],1233,19,2) k(a[NOD],1238,26,5)
+ k(a[LOOK],1241,61,3)
+ k(a[GAZE],1233,13,2)
+ k(a[UP],1247,-36,2)
+ k(a[LOOK],1250,-575,4)
+ k(a[NOD],1254,213,4)
+ k(a[NOD],1259,-14,3)
+ k(a[TILT],1260,-174,6)
+ k(a[UP],1261,0,2) k(a[GAZE],1261,-30,2)
+ k(a[LOOK],1262,-706,5)
+ k(a[LEFT],1269,687,5)
+ hit(a[NOD],1271,198,3)
+ k(a[LOOK],1282,5,6) k(a[GAZE],1282,16,3)
+ k(a[LEFT],1294,118,6)
+ k(a[TILT],1306,-42,5)
+ k(a[NOD],1314,165,6)
+ k(a[LOOK],1337,72,8)
+ k(a[LOOK],1394,-82,8)
+ k(a[NOD],1435,226,8)
+ k(a[LOOK],1443,-365,6)
+ k(a[FACE],1448,-223,5)
+ k(a[LEFT],1450,460,4)
+ k(a[LEFT],1455,115,4)
+ placed(a,1482,31,pos(1540,-1220,0)) run(a,1482,31,3)
+ k(a[KEY],1484,-12960,-32)
+ k(a[FACE],1488,-98,5)
+ k(a[NOD],1493,303,6) k(a[LOOK],1493,-346,7)
+ k(a[TILT],1500,-114,5)
+ k(a[GAZE],1502,-27,3)
+ k(a[SLOUCH],1510,72,6)
+ k(a[LOOK],1532,55,6) k(a[GAZE],1530,-8,3)
+ k(a[NOD],1537,21,7)
+ k(a[ROLL],1549,-67,6)
+ k(a[TILT],1550,-65,6)
+ k(a[RIGHT],1560,479,6)
+ k(a[KEY],1797,-14400,-300)
+ k(a[LOOK],1646,-367,6) k(a[NOD],1649,228,5)
+ k(a[SLOUCH],1650,2,5)
+ hit(a[TILT],1668,51,5)
+ k(a[ROLL],1685,-29,5)
+ k(a[LOOK],1695,48,4)
+ k(a[NOD],1699,38,4) k(a[UP],1701,32,2)
+ k(a[TILT],1716,231,6)
+ k(a[RIGHT],1718,951,5)
+ for i in 0 .. 14 {blink(a[LID],empblink(i))}
+ return a
+}
+fn invite(a,t){
+ k(a[LEFT],t+3,1040,5)
+ for i in 0 .. 2{
+  k(a[LEFT],t+7+10*i,591,4)
+  k(a[LEFT],t+12+10*i,1130,5)
+ }
+}
+fn empblink(i){
+ if i==0{return 96} if i==1{return 168} if i==2{return 238}
+ if i==3{return 271} if i==4{return 389} if i==5{return 463}
+ if i==6{return 587} if i==7{return 723} if i==8{return 831}
+ if i==9{return 887} if i==10{return 971} if i==11{return 1177}
+ if i==12{return 1298}return 1518
+}
+# Pip. A wind-up robin with just enough energy for the wrong job.
+fn photographer(){
+ a=book() initial(a,4570,-7020,2420)
+ # Arrival, flourish, stage directions.
+ k(a[KEY],142,3420,-35)
+ placed(a,142,34,pos(1877,-7500,0))
+ run(a,142,34,5)
+ k(a[FACE],142,1810,12)
+ k(a[TILT],147,114,5)
+ k(a[NOD],141,-112,5)
+ hit(a[NOD],146,173,3)
+ pair(a,153,1010,5)
+ hit(a[LEFT],158,1322,3)
+ hit(a[RIGHT],163,1335,3)
+ k(a[LOOK],171,111,5)
+ k(a[LOOK],185,-170,6)
+ pair(a,188,76,8)
+ k(a[NOD],198,0,6)
+ k(a[TILT],237,-71,6)
+ k(a[GAZE],256,43,2)
+ k(a[LOOK],267,306,5)
+ k(a[NOD],270,-103,3)
+ k(a[TILT],272,-150,6)
+ k(a[LEFT],276,1198,4)
+ k(a[LEFT],287,77,7)
+ press(a,290)
+ pair(a,318,901,7)
+ k(a[LOOK],316,-87,6)
+ k(a[NOD],319,-93,7)
+ k(a[TILT],324,68,6)
+ k(a[KEY],360,4410,-189)
+ # Does his own little impression of their grand pose.
+ pair(a,378,82,6)
+ k(a[NOD],383,221,4)
+ k(a[LOOK],383,391,5)
+ k(a[UP],384,-36,2)
+ k(a[GAZE],384,26,2)
+ k(a[NOD],393,-51,5)
+ k(a[LOOK],397,17,5)
+ k(a[UP],396,14,1)
+ k(a[GAZE],397,0,1)
+ k(a[TILT],397,0,4)
+ k(a[HATLIFT],401,81,3) k(a[HATLIFT],404,0,3)
+ k(a[HAT],403,116,4)
+ pair(a,406,213,5)
+ k(a[BEND],407,-70,4)
+ k(a[NOD],414,-124,3)
+ k(a[NOD],428,241,5)
+ k(a[UP],426,-39,2)
+ k(a[BEND],429,96,5)
+ k(a[SLOUCH],432,79,6)
+ pair(a,431,41,3)
+ k(a[HAT],433,-84,5)
+ k(a[LOOK],441,170,5)
+ k(a[TILT],461,151,5)
+ k(a[UP],486,41,2)
+ k(a[GAZE],486,-39,2)
+ k(a[BEND],494,3,4)
+ k(a[SLOUCH],493,0,3)
+ k(a[NOD],493,-144,5)
+ k(a[LOOK],500,-336,5)
+ k(a[TILT],505,-183,6)
+ k(a[LOOK],511,41,4)
+ k(a[GAZE],516,44,2)
+ k(a[LOOK],521,651,4)
+ k(a[LOOK],526,0,4)
+ k(a[GAZE],527,0,2)
+ k(a[NOD],527,-77,3)
+ pair(a,531,741,4)
+ hit(a[NOD],536,175,3)
+ k(a[FLUTTER],540,215,3)
+ k(a[FLUTTER],553,0,4)
+ k(a[Z],544,370,4) k(a[Z],549,0,5)
+ k(a[HAT],545,46,4)
+ k(a[HATLIFT],547,172,3) k(a[HATLIFT],551,0,4)
+ pair(a,556,125,5)
+ k(a[TILT],558,0,5)
+ k(a[KEY],577,7180,-201)
+ k(a[UP],574,0,2)
+ # First run, each hop a little less ambitious.
+ press(a,590)
+ k(a[LOOK],599,132,5) k(a[NOD],601,-81,4)
+ k(a[LEFT],600,727,4)
+ k(a[FACE],599,1917,4)
+ k(a[BEND],605,122,6)
+ placed(a,614,15,pos(1650,-5470,0)) run(a,614,15,3)
+ k(a[KEY],614,11620,-15)
+ k(a[RIGHT],609,518,4)
+ placed(a,627,13,pos(1640,-4530,0)) run(a,627,13,2)
+ k(a[KEY],627,13980,-13)
+ k(a[FACE],630,1800,10)
+ k(a[LEFT],633,331,6)
+ k(a[RIGHT],634,231,7)
+ k(a[LOOK],638,-74,6)
+ placed(a,642,15,pos(1640,-4160,0)) run(a,642,15,1)
+ k(a[KEY],642,14640,15)
+ k(a[BEND],639,32,6)
+ k(a[NOD],642,97,5)
+ hit(a[Z],648,49,2)
+ k(a[KEY],649,14700,2)
+ k(a[KEY],655,14440,4)
+ k(a[NOD],656,297,4)
+ k(a[UP],653,-24,2)
+ k(a[SLOUCH],659,105,4)
+ k(a[TILT],662,92,5)
+ k(a[BEND],657,193,4)
+ pair(a,658,36,4)
+ k(a[HAT],660,-173,5)
+ # Glasses droop. Regent gets to work on the key.
+ k(a[UP],765,19,1)
+ k(a[LOOK],769,332,5)
+ k(a[NOD],773,108,6)
+ k(a[TILT],782,-127,6)
+ k(a[BEND],793,0,6)
+ k(a[SLOUCH],798,27,5)
+ k(a[LOOK],800,703,7)
+ k(a[KEY],813,14400,4)
+ for i in 0 .. 3{
+  t=818+12*i
+  k(a[KEY],t,14400-1770*(i+1),5)
+  hit(a[ROLL],t,42+26*i,3)
+  hit(a[HATLIFT],t+1,52+i*32,3)
+ }
+ k(a[LOOK],849,0,6)
+ k(a[NOD],850,-42,6)
+ k(a[KEY],878,-2160,-30)
+ k(a[SHAKE],879,84,29)
+ k(a[FLUTTER],876,370,19)
+ pair(a,879,753,14)
+ k(a[SLOUCH],879,0,8)
+ k(a[HAT],883,248,6)
+ k(a[UP],880,43,3)
+ k(a[KEY],916,4280,-38)
+ k(a[FACE],888,3540,6)
+ k(a[Z],889,674,4)
+ k(a[Z],896,0,7)
+ placed(a,897,10,pos(2030,-7450,0)) run(a,897,10,4)
+ k(a[FACE],905,5400,8)
+ k(a[NOD],905,-72,3)
+ k(a[SHAKE],911,36,8)
+ k(a[FLUTTER],916,96,5)
+ k(a[TILT],922,91,6)
+ k(a[UP],931,2,4)
+ k(a[KEY],954,5130,-38)
+ k(a[X],949,1877,4)
+ k(a[Y],949,-7500,4)
+ k(a[LEFT],952,243,6)
+ k(a[FLUTTER],954,0,3)
+ press(a,960)
+ k(a[LOOK],971,72,5)
+ k(a[NOD],970,83,3)
+ k(a[BEND],975,237,5)
+ k(a[SLOUCH],979,150,6)
+ k(a[TILT],981,3,6)
+ k(a[SHAKE],987,99,12)
+ k(a[KEY],988,6090,-34)
+ k(a[FACE],988,5529,7)
+ pair(a,985,164,5)
+ k(a[LEFT],992,930,4)
+ k(a[RIGHT],992,940,4)
+ k(a[SHAKE],993,8,4)
+ k(a[SLOUCH],993,9,5)
+ k(a[FLUTTER],996,230,5)
+ # A fast skid in the aisle and turn between the marks.
+ placed(a,1009,20,pos(0,-1460,0)) run(a,1009,20,7)
+ k(a[Z],999,650,8) k(a[Z],1009,51,10)
+ k(a[KEY],1033,23040,-45)
+ k(a[FACE],1009,5620,6)
+ k(a[ROLL],1009,171,5)
+ placed(a,1026,17,pos(-194,628,0)) run(a,1026,17,4)
+ k(a[FACE],1029,7130,15)
+ k(a[BEND],1027,-88,6)
+ k(a[ROLL],1030,-204,5)
+ k(a[HAT],1037,-182,9)
+ k(a[LOOK],1032,-97,4)
+ placed(a,1046,17,pos(37,-1481,0)) run(a,1046,17,5)
+ k(a[Z],1037,402,6) k(a[Z],1046,49,9)
+ k(a[FACE],1047,7260,8)
+ k(a[KEY],1053,27670,-20)
+ k(a[ROLL],1049,0,4)
+ k(a[BEND],1052,201,4)
+ k(a[SLOUCH],1052,173,4)
+ k(a[LOOK],1053,0,4)
+ k(a[NOD],1054,-72,4)
+ k(a[SHAKE],1054,0,3)
+ # Hold the peak for the plate. The body rotates about its centre.
+ k(a[SLOUCH],1057,0,3)
+ k(a[BEND],1058,0,4)
+ k(a[Z],1064,963,-10) k(a[Z],1076,1590,-12)
+ k(a[Z],1090,1790,14)
+ k(a[X],1089,0,24)
+ k(a[FACE],1088,7200,22)
+ k(a[ROLL],1090,1800,36)
+ k(a[KEY],1090,31210,-37)
+ k(a[FLUTTER],1085,0,11)
+ pair(a,1084,1055,15)
+ k(a[HATLIFT],1086,74,10)
+ k(a[UP],1089,-35,5)
+ k(a[TILT],1090,3,11)
+ k(a[Z],1144,49,13)
+ k(a[ROLL],1144,3600,13)
+ k(a[BEND],1146,143,3)
+ k(a[Z],1147,366,3) k(a[Z],1151,49,4)
+ k(a[HATLIFT],1149,505,5)
+ k(a[HATSPIN],1158,3599,14)
+ k(a[HATLIFT],1155,0,6)
+ k(a[HAT],1158,-283,7)
+ k(a[KEY],1150,32660,-19)
+ pair(a,1154,97,5)
+ k(a[NOD],1154,251,4)
+ k(a[BEND],1157,97,6)
+ k(a[SLOUCH],1157,137,5)
+ k(a[TILT],1167,137,5)
+ k(a[GAZE],1162,-45,1)
+ k(a[GAZE],1174,45,1)
+ k(a[GAZE],1183,0,2)
+ k(a[UP],1184,21,3)
+ k(a[LOOK],1187,-410,6)
+ k(a[NOD],1187,-48,7)
+ k(a[BEND],1189,-14,4)
+ k(a[LOOK],1199,480,5)
+ k(a[LOOK],1211,-9,5)
+ k(a[UP],1215,-39,3)
+ k(a[NOD],1219,246,7)
+ k(a[HAT],1221,-319,6)
+ k(a[BEND],1224,99,6)
+ k(a[KEY],1228,32721,7)
+ # A small walk home. His hat stays crooked until the last invitation.
+ k(a[LOOK],1288,362,8)
+ k(a[NOD],1290,-38,6)
+ k(a[UP],1291,17,2)
+ k(a[SLOUCH],1301,46,6)
+ k(a[BEND],1302,31,7)
+ k(a[FACE],1307,7392,6)
+ placed(a,1359,56,pos(1877,-7500,0)) run(a,1359,56,8)
+ k(a[Z],1314,0,5)
+ k(a[KEY],1359,35911,-56)
+ k(a[FACE],1366,9000,7)
+ k(a[LOOK],1365,81,4)
+ k(a[TILT],1367,109,5)
+ k(a[NOD],1367,-81,4)
+ k(a[UP],1368,3,2)
+ press(a,1376)
+ k(a[LOOK],1382,43,4)
+ k(a[FACE],1385,9244,4)
+ k(a[NOD],1386,60,4)
+ placed(a,1419,34,pos(0,-2470,0)) run(a,1419,34,5)
+ k(a[Z],1418,46,4)
+ k(a[KEY],1420,39870,36)
+ k(a[FACE],1427,10800,9)
+ k(a[NOD],1428,186,4)
+ k(a[BEND],1431,117,5)
+ k(a[SLOUCH],1431,131,5)
+ k(a[KEY],1434,39711,4)
+ pair(a,1433,83,7)
+ k(a[TILT],1437,-88,4)
+ k(a[UP],1437,-25,2)
+ k(a[LOOK],1492,476,5)
+ k(a[NOD],1492,-189,4)
+ k(a[GAZE],1492,34,2)
+ k(a[UP],1492,37,2)
+ k(a[LOOK],1507,-502,6)
+ k(a[GAZE],1507,-33,3)
+ k(a[TILT],1515,137,4)
+ k(a[LOOK],1526,4,6)
+ k(a[GAZE],1526,0,2)
+ k(a[UP],1527,9,2)
+ k(a[BEND],1535,0,6)
+ k(a[SLOUCH],1536,0,6)
+ k(a[NOD],1537,-40,5)
+ k(a[TILT],1542,-67,5)
+ k(a[HAT],1544,66,4)
+ k(a[HATLIFT],1543,167,3)
+ k(a[HATLIFT],1547,0,4)
+ pair(a,1551,531,5)
+ k(a[KEY],1580,40910,-41)
+ pair(a,1646,1134,4)
+ k(a[Z],1646,646,4) k(a[Z],1652,51,6)
+ k(a[FLUTTER],1649,198,6)
+ k(a[LOOK],1658,-331,6)
+ k(a[LOOK],1668,356,5)
+ k(a[NOD],1661,-128,5)
+ k(a[KEY],1721,44110,-79)
+ k(a[LOOK],1700,31,3)
+ k(a[NOD],1704,3,4)
+ k(a[FLUTTER],1705,0,4)
+ k(a[Z],1721,924,9)
+ k(a[ROLL],1722,3848,8)
+ k(a[HATLIFT],1721,353,5)
+ k(a[HAT],1720,-280,5)
+ pair(a,1720,1163,3)
+ pipblinks(a[LID])
+ return a
+}
+fn press(a,t){
+ k(a[LOOK],t-3,386,4)
+ k(a[NOD],t-3,41,4)
+ k(a[RIGHT],t-4,673,4)
+ k(a[RIGHT],t,915,4)
+ k(a[RIGHT],t+3,601,3)
+ k(a[RIGHT],t+6,110,3)
+}
+fn pipblinks(ch){
+ blink(ch,149) blink(ch,274) blink(ch,329)
+ blink(ch,390) blink(ch,449) blink(ch,516)
+ blink(ch,586) blink(ch,630)
+ k(ch,657,991,3) k(ch,760,0,3)
+ blink(ch,815) blink(ch,862) blink(ch,951) blink(ch,987)
+ blink(ch,1033) blink(ch,1053) blink(ch,1144)
+ blink(ch,1178) blink(ch,1214)
+ k(ch,1226,760,3) k(ch,1285,0,3)
+ blink(ch,1356) blink(ch,1407)
+ k(ch,1437,940,3) k(ch,1489,0,2)
+ blink(ch,1520) blink(ch,1542) blink(ch,1651)
+}
+# Negative. All cut times and lens positions originate here.
+fn shot(t){
+ if t<tick(60){return 1}
+ if t<tick(108){return 2}
+ if t<tick(161){return 3}
+ if t<tick(192){return 4}
+ if t<tick(231){return 5}
+ if t<tick(263){return 6}
+ if t<tick(293){return 7}
+ if t<tick(309){return 8}
+ if t<tick(331){return 9}
+ if t<tick(375){return 10}
+ if t<tick(407){return 11}
+ if t<tick(439){return 12}
+ if t<tick(464){return 13}
+ if t<tick(508){return 14}
+ if t<tick(551){return 15}
+ if t<tick(572){return 16}
+ if t<tick(599){return 17}
+ if t<tick(626){return 18}
+ if t<tick(655){return 19}
+ if t<tick(664){return 20}
+ if t<tick(675){return 21}
+ if t<tick(714){return 22}
+ if t<tick(753){return 23}
+ if t<tick(781){return 24}
+ if t<tick(808){return 25}
+ if t<tick(855){return 26}
+ if t<tick(882){return 27}
+ if t<tick(903){return 28}
+ if t<tick(938){return 29}
+ if t<tick(965){return 30}
+ if t<tick(990){return 31}
+ if t<tick(1012){return 32}
+ if t<tick(1036){return 33}
+ if t<tick(1056){return 34}
+ if t<tick(1074){return 35}
+ if t<tick(1091){return 36}
+ if t<tick(1132){return 37}
+ if t<tick(1162){return 38}
+ if t<tick(1197){return 39}
+ if t<tick(1234){return 40}
+ if t<tick(1262){return 41}
+ if t<tick(1296){return 42}
+ if t<tick(1340){return 43}
+ if t<tick(1383){return 44}
+ if t<tick(1422){return 45}
+ if t<tick(1443){return 46}
+ if t<tick(1461){return 47}
+ if t<tick(1487){return 48}
+ if t<tick(1521){return 49}
+ if t<tick(1552){return 50}
+ if t<tick(1581){return 51}
+ if t<tick(1640){return 52}
+ if t<tick(1684){return 53}
+ if t<tick(1700){return 54}
+ if t<=tick(1722){return 55}
+ return 56
+}
+fn lens(eye,mark,focal,clip){
+ emit(eye) emit(mark) n(focal) n(clip) put("5 1000\n")
+}
+fn picture(focal){
+ lens(pos(0,-6410,1607),pos(0,0,1790),focal,90)
+}
+fn wide(focal){
+ lens(pos(0,-13500,3740),pos(0,0,2090),focal,8300)
+}
+fn reverse(focal){
+ lens(pos(770,-1370,2140),pos(769,-7360,1448),focal,80)
+}
+fn across(focal){
+ lens(pos(9440,-3660,4320),pos(0,-3680,1620),focal,140)
+}
+fn dial(focal){
+ lens(pos(410,-4250,2490),pos(119,-7350,2120),focal,85)
+}
+fn robin(focal){
+ lens(pos(1560,-3060,1710),pos(1770,-7480,1150),focal,80)
+}
+fn actor(who,focal){
+ lens(pos(who*1640,-6490,2920),pos(who*2310,0,2390),focal,110)
+}
+fn first(s,f){
+ if s==1{lens(pos(0,-4740,3970),pos(0,3150,3970),497+e(f,0,71,42),120)}
+ if s==2{wide(410+e(f,72,129,48))}
+ if s==3{
+  v=e(f,132,170,1000)
+  lens(pos(0+v*72/100,-4230+v*29/10,1740+v*49/100),pos(v*74/100,-6980-v/3,1630-v/6),659-329*v/1000,100)
+ }
+ if s==4{across(259)}
+ if s==5{lens(pos(-1640,-6490,2920),pos(-2310,0,2840),462+e(f,231,271,32),110)}
+ if s==6{actor(1,555)}
+ if s==7{robin(411)}
+ if s==8{dial(574)}
+ if s==9{picture(215)}
+ if s==10{picture(215)}
+ if s==11{reverse(373)}
+ if s==12{lens(pos(1560,-3060,1710),pos(2060,-7480,1280-e(f,501,522,386)),455+e(f,488,526,56),80)}
+ if s==13{lens(pos(0,-3620,4960),pos(0,0,51),470,80)}
+ if s==14{actor(1,495-e(f,561,595,82))}
+ if s==15{robin(505-e(f,625,652,175))}
+ if s==16{wide(400)}
+ if s==17{reverse(384)}
+ if s==18{across(259)}
+}
+fn middle(s,f){
+ if s==19{
+  dy=atcamera(f)
+  lens(pos(4490,dy-2680,1860),pos(1660,dy,975),435+e(f,754,782,73),80)
+ }
+ if s==20{dial(865)}
+ if s==21{picture(215)}
+ if s==22{picture(215)}
+ if s==23{wide(457)}
+ if s==24{lens(pos(2530,-1440,1430),pos(1640,-4070,745),276,80)}
+ if s==25{lens(pos(6650,-9050,4070),pos(150,-4210,1570),370,90)}
+ if s==26{lens(pos(2730,-9140,1690),pos(997,-4970,1290),381+e(f,970,1026,146),120)}
+ if s==27{lens(pos(2750,-1790,1490),pos(1650,-4210,1125),356,90)}
+ if s==28{lens(pos(6999,-9000,3380),pos(882,-5730,1640),347,90)}
+ if s==29{across(256)}
+ if s==30{reverse(358)}
+ if s==31{lens(pos(1560,-3060,1710),pos(2060,-7480,1210-e(f,1160,1175,458)),443+e(f,1158,1186,48),80)}
+ if s==32{across(240)}
+ if s==33{lens(pos(0,-3880,7360),pos(0,-315,301),322,80)}
+ if s==34{lens(pos(144,-6220,1460),pos(0,-1140,1030),465+e(f,1247,1264,98),60)}
+ if s==35{actor(-1,480)}
+ if s==36{picture(215)}
+ if s==37{picture(215)}
+}
+fn atcamera(f){return -4620+e(f,tick(626),tick(642),460)}
+fn last(s,f){
+ if s==38{lens(pos(0,-7980,2290),pos(0,-1160,1520),399,2800)}
+ if s==39{lens(pos(0,-10430,3300),pos(0,-590,1980),339,4990)}
+ if s==40{lens(pos(410,-5480,1230),pos(0,-1490,1080),468+e(f,1440,1477,86),90)}
+ if s==41{actor(1,631)}
+ if s==42{wide(462)}
+ if s==43{across(244)}
+ if s==44{reverse(359)}
+ if s==45{across(250)}
+ if s==46{lens(pos(547,-5580,1060),pos(0,-2470,997),350,100)}
+ if s==47{dial(658)}
+ if s==48{lens(pos(0,-4820,4370),pos(0,-31,1050),205,80)}
+ if s==49{lens(pos(0,-5460,1240),pos(0,-2410,1210),301,90)}
+ if s==50{lens(pos(0,-11800,2950),pos(0,-1490,1907),356-e(f,1827,1857,43),6000)}
+ if s==51{picture(190)}
+ if s==52{picture(190)}
+ if s==53{lens(pos(900,-9710,2870),pos(0,-1590,1818),286,4090)}
+ if s==54{dial(555)}
+ if s==55{picture(190)}
+ if s==56{picture(190)}
+}
+fn camera(f){
+ s=shot(f)
+ put("F ") n(f) n(s)
+ if s<19{first(s,f)}else if s<38{middle(s,f)}else{last(s,f)}
+}
+fn timer(f,begin,end){
+ if f<tick(begin)-2 or f>tick(end)+4{return 0}
+ progress=lin(f,tick(begin),tick(end))
+ countlit=5-progress*5/1000
+ for j in 0 .. 5{if j>=countlit{hide(74+j)}}
+ move(73,-pulse(f,tick(begin),4,97),0,0)
+ move(71,0,80-pulse(f,tick(end),3,133),0)
+ if f<tick(end)-1 or f>tick(end)+3{hide(72)}
+ return 1
+}
+fn clockwork(f){
+ angle(96,0,3600*f/TOTAL,0)
+ if timer(f,290,330){return 0}
+ if timer(f,590,674){return 0}
+ if timer(f,960,1090){return 0}
+ if timer(f,1376,1580){return 0}
+ if timer(f,1684,1722){return 0}
+ hide(72)
+ for j in 0 .. 5{hide(74+j)}
+}
+# Printer commands. D = card, source, slide, photochemical wash, ink, open, settle.
+fn printcard(f,j,source,end){
+ age=f-source
+ ink=e(age,8,15,1000)
+ if j==5{ink=e(age,16,26,1000)}
+ put("D ") n(j) n(source) n(1000-e(age,0,9,1000)) n(1000-e(age,0,12,1000))
+ n(ink) n(1000-e(f,2143,2159,1000)) nl(e(age,1,end-source,1000))
+}
+fn plates(f){
+ s=shot(f)
+ if s==1{
+  put("D 0 0 0 0 ") n(e(f,8,18,1000)-e(f,58,68,1000)) n(e(f,0,10,1000)) nl(e(f,12,59,1000))
+ }
+ if s==10{printcard(f,1,tick(330),tick(375))}
+ if s==22{printcard(f,2,tick(674),tick(714))}
+ if s==37{printcard(f,3,tick(1090),tick(1132))}
+ if s==52{printcard(f,4,tick(1580),tick(1640))}
+ if s==56{printcard(f,5,tick(1722),TOTAL)}
+}
+# Tiny brass reeds controlled by the lower beak. The voice is a bent squeak.
+fn call(a,t,hz,arrive){
+ d=3
+ if hz<400{d=4}
+ if arrive<0{d=6 arrive=-arrive}
+ k(a[TALK],t+1,81,1)
+ k(a[TALK],t+d-1,49,d-2)
+ k(a[TALK],t+d,0,1)
+ put("S 1 ") n(tick(t)*2000) n(hz) n(arrive) n(d*2320) nl(0)
+}
+fn voices(a,b,c){
+ call(c,148,760,1270) call(c,153,1010,817) call(c,159,890,-1280)
+ call(a,170,244,315) call(a,179,258,180)
+ call(a,196,254,-326)
+ call(b,244,458,672) call(b,249,542,646) call(b,254,501,398)
+ call(c,269,792,1250) call(c,276,892,612)
+ call(c,389,866,702) call(c,403,701,956) call(c,425,756,-424)
+ call(b,467,490,727) call(b,474,413,-696) call(b,485,568,451)
+ call(c,510,747,-1312) call(c,521,809,1251)
+ call(c,537,780,1047) call(c,542,843,-1351)
+ call(c,583,861,743)
+ call(c,641,835,531) call(c,649,615,-321)
+ call(a,728,227,-325) call(a,744,276,221)
+ call(b,736,487,432)
+ call(c,767,660,-841)
+ call(a,804,232,193)
+ call(c,818,705,930) call(c,830,777,1020) call(c,842,853,1215)
+ call(c,875,915,-1460)
+ call(a,916,261,-184)
+ call(c,947,837,1102)
+ call(c,979,641,-943)
+ call(c,1006,877,1101)
+ call(a,1062,211,-440) call(b,1076,443,-782)
+ call(c,1082,1134,-650)
+ call(c,1145,892,503)
+ call(c,1186,663,930) call(c,1197,672,954)
+ call(c,1216,731,-389)
+ call(b,1247,401,677) call(b,1253,466,-785)
+ call(b,1273,492,563) call(a,1280,227,368)
+ call(c,1365,799,685)
+ call(c,1427,604,-343)
+ call(b,1465,455,735) call(a,1474,247,348)
+ call(c,1492,672,1085) call(c,1505,907,-1166)
+ call(c,1539,689,950)
+ call(c,1642,735,-1272) call(c,1655,1063,862)
+ call(b,1666,531,702) call(a,1671,255,357)
+ call(c,1697,841,1234)
+ call(a,1703,273,389) call(b,1706,512,683)
+ call(c,1716,880,-1280)
+}
+fn main(){
+ paints() room() pip() apparatus()
+ a=regent() b=empress() c=photographer()
+ voices(a,b,c)
+ for f in 0 .. TOTAL{
+  camera(f)
+  royal(a,10,f) royal(b,30,f) little(c,f)
+  clockwork(f) plates(f)
+ }
+}

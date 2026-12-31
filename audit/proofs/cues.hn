@@ -1,0 +1,265 @@
+# ba58582b59c582d3065d4827fd7a6a14a77259f458bf22fa00ca45288af0523a
+# ROOM FOR PIP | millimetres, tenths of a degree, 12 exposures per second.
+fn n(x){ put(decimal(x),32) }
+fn nl(x){ put(decimal(x),10) }
+fn triple(x,y,z){ n(x) n(y) n(z) }
+fn pos(x,y,z){ v=list(3) v[0]=x v[1]=y v[2]=z return v }
+fn emit(v){triple(v[0],v[1],v[2])}
+fn zero(){return pos(0,0,0)}
+fn unit(){return pos(1000,1000,1000)}
+fn bone(id,pa,xyz,rot){put("B ") n(id) n(pa) emit(xyz) emit(rot) put("1000 1000 1000\n")}
+fn bind(id,pa,xyz){bone(id,pa,xyz,zero())}
+fn start(id,shape,col){put("M ") n(id) put(shape,32) n(col)}
+fn solid(xyz,size,rot){ emit(xyz) emit(size) emit(rot) put(10) }
+fn box(id,c,p,s){start(id,"box",c) solid(p,s,zero())}
+fn ball(id,c,p,s){start(id,"ball",c) solid(p,s,zero())}
+fn bead(id,c,p,r){start(id,"ball14",c) solid(p,pos(r,r,r),zero())}
+fn cylinder(id,c,p,s){start(id,"cyl",c) solid(p,s,zero())}
+fn roll(id,c,p,s){start(id,"cyl",c) solid(p,s,pos(900,0,0))}
+fn trim(id,c,p,s){start(id,"ring6",c) solid(p,s,pos(900,0,0))}
+fn hoop(id,c,p,s){start(id,"ring6",c) solid(p,s,zero())}
+fn absval(x){if x<0{return -x}return x}
+fn minv(a,b){if a<b{return a}return b}
+fn maxv(a,b){if a>b{return a}return b}
+fn clamp(a,lo,hi){return maxv(lo,minv(hi,a))}
+fn wave(a){
+ a=((a%3600)+3600)%3600
+ flip=1
+ if a>=1800{a-=1800 flip=-1}
+ k=a*(1800-a)
+ return flip*4000*k/(4050000-k)
+}
+fn sn(a,r){return wave(a)*r/1000}
+fn cs(a,r){return wave(a+900)*r/1000}
+fn turn(id,p,r,k){put("T ") n(id) emit(p) emit(r) emit(k) put(10)}
+fn pose(id,p,r){turn(id,p,r,unit())}
+fn angle(id,x,y,z){pose(id,zero(),pos(x,y,z))}
+fn move(id,x,y,z){pose(id,pos(x,y,z),zero())}
+fn scale(id,x,y,z){turn(id,zero(),zero(),pos(x,y,z))}
+fn hide(id){move(id,0,0,-82000)}
+fn lin(t,a,b){return clamp((t-a)*1000/(b-a),0,1000)}
+fn ease(t,a,b){x=lin(t,a,b) return x*x*(3000-2*x)/1000000}
+fn e(t,a,b,h){return h*ease(t,a,b)/1000}
+fn pulse(t,at,half,amt){return amt*(1000-ease(absval(t-at),0,half))/1000}
+fn drift(t,a,b,h){return h*lin(t,a,b)/1000}
+fn arc(t,a,b,h){x=lin(t,a,b) return 4*h*x*(1000-x)/1000000}
+# Cue sheet. All positions are samples on the 24 kHz effects bus.
+# Effect / onset / pitch / strength / duration / pan (per mille).
+fn when(t){return ((t*6+2)/5)*2000}
+fn cue(id,start,params,space){
+ put("S ") n(id) n(start) emit(params) nl(space)
+}
+fn tack(start,hz,amp,side){cue(2,start,pos(hz,amp,1530),side)}
+fn block(start,hz,amp,side){cue(3,start,pos(hz,amp,3880),side)}
+fn ring(start,hz,amp,side){cue(4,start,pos(hz,amp,9120),side)}
+fn rub(start,length,amp,side){cue(5,start,pos(0,amp,length),side)}
+fn spring(start,hz,length,amp){cue(6,start,pos(hz,amp,length),0)}
+fn motor(start,length,amp,side){cue(7,start,pos(154,amp,length),side)}
+fn lamp(start,hz,amp){cue(8,start,pos(hz,amp,4420),-105)}
+fn zipper(t,num,space,level){
+ for i in 0 .. num{
+  a=t+space*i
+  tack(a,1510+(i*151%309),level,12)
+  tack(a+435,2993,level/3,71)
+ }
+}
+fn clock(){
+ for i in 0 .. 344{
+  s=6000+i*12000
+  gain=606
+  if i<12{gain=2241}
+  if i>317{gain=358}
+  if i%2==0{
+   tack(s,1460,gain,-260) block(s+404,535,gain/3,-203)
+  }else{
+   tack(s,1132,gain*7/10,270)
+  }
+ }
+}
+fn release(a,b,p){
+ # Press and detent. On the last shot the worn detent lets go by itself.
+ if a<1684{
+  rub(a-7700,7440,1350,-155)
+  block(a-800,298,5760,101)
+ }else{spring(a-1800,354,6160,2700)}
+ tack(a,1975,6331,188) tack(a+1054,2381,3953,190)
+ spring(a+1290,191,3880,1490)
+ for i in 0 .. 5{
+  t=a+(b-a)*i/5
+  lamp(t+450,1073-i*37,1790+i*71)
+  tack(t+516,2974,1780,-82)
+  if b-a>120000{
+   for k in 1 .. 4{tack(t+(b-a)*k/20,2205,973,-125)}
+  }
+ }
+ # Cloth focal-plane shutter, little brass bell and a paper slide.
+ tack(b-709,1740,9347,84)
+ rub(b-544,3213,6135,-55)
+ block(b,191,10552,76)
+ tack(b+1190,3534,7171,-146)
+ block(b+1788,362,5633,137)
+ ring(b+2072,1660,2105,0)
+ zipper(b+2884,7,1020,1868)
+ motor(b+2794,14320,3084,81)
+ rub(b+7012,15073,3810,176)
+ block(b+18777,395,1964,211)
+}
+fn feet(start,end,steps,style){
+ a=when(start) z=when(end)
+ pitch=393 vol=3400 pan=-120
+ if style==1{pitch=213 vol=4822 pan=-263}
+ if style==2{pitch=275 vol=3916 pan=234}
+ if style==3{pitch=457 vol=2301 pan=-55}
+ if style==4{pitch=374 vol=5687 pan=122}
+ for j in 0 .. steps{
+  t=a+(z-a)*(j+1)/steps
+  h=pitch+((j*67)%93)
+  v=vol-j*vol/(steps*6)
+  q=pan+119*(j%2)-67
+  block(t,h,v,q) tack(t+245,2000+h,v*4/5,q)
+  rub(t-1341,2615,v/3,q)
+  if j%2==1{tack(t+1638,1311,v/3,q)}
+ }
+}
+fn suit(){
+ # Collar, crown, jewels and cap.
+ rub(when(196),9077,1185,-137)
+ ring(when(201),2226,1516,-167)
+ rub(when(215),7097,1956,-221)
+ spring(when(217),391,8433,3362)
+ tack(when(222),2128,4852,-201)
+ ring(when(222),1357,2607,-132)
+ ring(when(222)+1458,2142,1983,-142)
+ for i in 0 .. 3{
+  ring(when(246+4*i),2710+i*241,1130,197)
+  tack(when(246+4*i)+557,2620,1415,244)
+ }
+ rub(when(309),9880,1363,0)
+ tack(when(317),1850,1312,212)
+ rub(when(378),9511,1382,-61)
+ spring(when(399),423,5047,1518)
+ block(when(404),648,2090,-83)
+ tack(when(429),1704,1643,-71)
+ rub(when(444),6617,1467,136)
+ for i in 0 .. 2{
+  rub(when(473+10*i),13626,2048,184)
+  ring(when(478+10*i),2576,1149,163)
+ }
+ spring(when(539),318,9236,3505) block(when(549),335,5677,-47)
+ tack(when(551),1400,3013,-130)
+}
+fn walk(){
+ feet(108,142,10,0)
+ motor(when(110),73815,941,-202)
+ feet(599,614,6,0)
+ feet(614,627,4,0)
+ feet(627,642,2,3)
+ zipper(when(601),18,2351,1630)
+ zipper(when(622),6,5050,1526)
+ spring(when(641),281,8825,2428)
+ tack(when(648),1535,2115,121)
+ block(when(650),272,1712,112)
+ spring(when(652),155,12860,3321)
+ tack(when(660),1075,1657,141)
+ rub(when(739),10057,2197,-205)
+ feet(758,802,10,1)
+ # Three turns and then five more ratchet strokes, with short recoils.
+ for i in 0 .. 3{
+  t=when(813+12*i)
+  zipper(t,10,1135,3724+i*370)
+  motor(t,12574,1929,76)
+  block(t+12040,333,4360,98)
+  spring(t+13880,253+i*71,7734,2519)
+  rub(t+11717,11575,1703,-169)
+ }
+ for j in 0 .. 5{
+  t=when(849+5*j)
+  zipper(t,7,755,4348)
+  tack(t+5756,1010,5735,-134)
+  spring(t+6941,367+j*59,4764,2597)
+ }
+ zipper(when(874),24,1277,1843)
+ motor(when(851),96412,1538,85)
+ spring(when(885),216,16837,7352)
+ rub(when(886),24839,4327,105)
+ block(when(895),177,6104,-178)
+ block(when(897),347,6502,113)
+ tack(when(900),1539,4671,132)
+ feet(900,932,12,1)
+ ring(when(943),1527,2257,-216)
+}
+fn chase(){
+ motor(when(967),55860,3391,-107)
+ for j in 0 .. 28{
+  t=when(966)+j*2620-28*j*j
+  tack(t,1720+j*38,1324+82*j,0)
+ }
+ spring(when(987),225,16800,6724)
+ rub(when(989),27943,4774,70)
+ feet(1000,1009,4,4)
+ feet(1009,1026,8,4)
+ feet(1026,1034,4,4)
+ zipper(when(1004),53,1686,2340)
+ rub(when(1020),22375,4649,126)
+ spring(when(1023),515,9683,2157)
+ block(when(1046),308,6271,0)
+ rub(when(1046),11572,3000,-72)
+ block(when(1053),171,5534,0)
+ spring(when(1054),127,23130,7777)
+ rub(when(1056),43473,4414,32)
+ cue(9,when(1055),pos(328,2852,54899),70)
+ cue(9,when(1132),pos(1141,2987,26200),-93)
+ rub(when(1132),25656,4054,-36)
+ block(when(1144),163,10809,-77)
+ tack(when(1144),1421,7269,81)
+ spring(when(1144),283,13280,4564)
+ block(when(1151),278,5800,48)
+ tack(when(1155),1590,4462,0)
+ ring(when(1155),2314,1823,117)
+ tack(when(1162),1867,1925,-170)
+ tack(when(1174),1870,1862,175)
+ tack(when(1183),1747,1780,-99)
+ tack(when(1228),1564,1774,0)
+}
+fn joining(){
+ ring(when(1255),1540,2537,163)
+ ring(when(1255)+997,2361,1243,94)
+ rub(when(1266),12200,1849,156)
+ feet(1303,1359,16,3)
+ feet(1385,1419,10,3)
+ zipper(when(1386),14,3626,1318)
+ spring(when(1421),230,16857,2208)
+ tack(when(1434),1259,1795,70)
+ feet(1451,1482,6,2)
+ feet(1457,1493,6,1)
+ rub(when(1494),11400,1623,-71)
+ ring(when(1512),2351,1445,167)
+ spring(when(1541),428,6771,2347)
+ block(when(1547),588,2443,0)
+ ring(when(1547),1995,1519,0)
+ rub(when(1553),7747,1510,227)
+ spring(when(1641),343,11259,4230)
+ block(when(1652),309,5592,0)
+ tack(when(1653),1556,3670,0)
+ zipper(when(1677),10,1462,2377)
+ ring(when(1710),1738,1905,-241)
+ spring(when(1712),204,15465,4126)
+ rub(when(1715),12420,3332,84)
+ # A quiet signature from beyond the last photograph.
+ tack(when(1775),1670,1625,-155)
+ tack(when(1780),1298,1241,155)
+}
+fn main(negative){
+ t=0
+ while t<len(negative){
+  eol=find(negative,10,t)
+  if negative[t]=='S'{put(negative[t:eol],10)}
+  t=eol+1
+ }
+ clock() suit() walk() chase() joining()
+ release(when(290),when(330),0)
+ release(when(590),when(674),0)
+ release(when(960),when(1090),0)
+ release(when(1376),when(1580),0)
+ release(when(1684),when(1722),0)
+}

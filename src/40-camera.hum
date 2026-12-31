@@ -1,0 +1,177 @@
+# Negative. All cut times and lens positions originate here.
+fn shot(t){
+ if t<tick(60){return 1}
+ if t<tick(108){return 2}
+ if t<tick(161){return 3}
+ if t<tick(192){return 4}
+ if t<tick(231){return 5}
+ if t<tick(263){return 6}
+ if t<tick(293){return 7}
+ if t<tick(309){return 8}
+ if t<tick(331){return 9}
+ if t<tick(375){return 10}
+ if t<tick(407){return 11}
+ if t<tick(439){return 12}
+ if t<tick(464){return 13}
+ if t<tick(508){return 14}
+ if t<tick(551){return 15}
+ if t<tick(572){return 16}
+ if t<tick(599){return 17}
+ if t<tick(626){return 18}
+ if t<tick(655){return 19}
+ if t<tick(664){return 20}
+ if t<tick(675){return 21}
+ if t<tick(714){return 22}
+ if t<tick(753){return 23}
+ if t<tick(781){return 24}
+ if t<tick(808){return 25}
+ if t<tick(855){return 26}
+ if t<tick(882){return 27}
+ if t<tick(903){return 28}
+ if t<tick(938){return 29}
+ if t<tick(965){return 30}
+ if t<tick(990){return 31}
+ if t<tick(1012){return 32}
+ if t<tick(1036){return 33}
+ if t<tick(1056){return 34}
+ if t<tick(1074){return 35}
+ if t<tick(1091){return 36}
+ if t<tick(1132){return 37}
+ if t<tick(1162){return 38}
+ if t<tick(1197){return 39}
+ if t<tick(1234){return 40}
+ if t<tick(1262){return 41}
+ if t<tick(1296){return 42}
+ if t<tick(1340){return 43}
+ if t<tick(1383){return 44}
+ if t<tick(1422){return 45}
+ if t<tick(1443){return 46}
+ if t<tick(1461){return 47}
+ if t<tick(1487){return 48}
+ if t<tick(1521){return 49}
+ if t<tick(1552){return 50}
+ if t<tick(1581){return 51}
+ if t<tick(1640){return 52}
+ if t<tick(1684){return 53}
+ if t<tick(1700){return 54}
+ if t<=tick(1722){return 55}
+ return 56
+}
+fn lens(eye,mark,focal,clip){
+ emit(eye) emit(mark) n(focal) n(clip) put("5 1000\n")
+}
+fn picture(focal){
+ lens(pos(0,-6410,1607),pos(0,0,1790),focal,90)
+}
+fn wide(focal){
+ lens(pos(0,-13500,3740),pos(0,0,2090),focal,8300)
+}
+fn reverse(focal){
+ lens(pos(770,-1370,2140),pos(769,-7360,1448),focal,80)
+}
+fn across(focal){
+ lens(pos(9440,-3660,4320),pos(0,-3680,1620),focal,140)
+}
+fn dial(focal){
+ lens(pos(410,-4250,2490),pos(119,-7350,2120),focal,85)
+}
+fn robin(focal){
+ lens(pos(1560,-3060,1710),pos(1770,-7480,1150),focal,80)
+}
+fn actor(who,focal){
+ lens(pos(who*1640,-6490,2920),pos(who*2310,0,2390),focal,110)
+}
+fn first(s,f){
+ if s==1{lens(pos(0,-4740,3970),pos(0,3150,3970),497+e(f,0,71,42),120)}
+ if s==2{wide(410+e(f,72,129,48))}
+ if s==3{
+  v=e(f,132,170,1000)
+  lens(pos(0+v*72/100,-4230+v*29/10,1740+v*49/100),pos(v*74/100,-6980-v/3,1630-v/6),659-329*v/1000,100)
+ }
+ if s==4{across(259)}
+ if s==5{lens(pos(-1640,-6490,2920),pos(-2310,0,2840),462+e(f,231,271,32),110)}
+ if s==6{actor(1,555)}
+ if s==7{robin(411)}
+ if s==8{dial(574)}
+ if s==9{picture(215)}
+ if s==10{picture(215)}
+ if s==11{reverse(373)}
+ if s==12{lens(pos(1560,-3060,1710),pos(2060,-7480,1280-e(f,501,522,386)),455+e(f,488,526,56),80)}
+ if s==13{lens(pos(0,-3620,4960),pos(0,0,51),470,80)}
+ if s==14{actor(1,495-e(f,561,595,82))}
+ if s==15{robin(505-e(f,625,652,175))}
+ if s==16{wide(400)}
+ if s==17{reverse(384)}
+ if s==18{across(259)}
+}
+fn middle(s,f){
+ if s==19{
+  dy=atcamera(f)
+  lens(pos(4490,dy-2680,1860),pos(1660,dy,975),435+e(f,754,782,73),80)
+ }
+ if s==20{dial(865)}
+ if s==21{picture(215)}
+ if s==22{picture(215)}
+ if s==23{wide(457)}
+ if s==24{lens(pos(2530,-1440,1430),pos(1640,-4070,745),276,80)}
+ if s==25{lens(pos(6650,-9050,4070),pos(150,-4210,1570),370,90)}
+ if s==26{lens(pos(2730,-9140,1690),pos(997,-4970,1290),381+e(f,970,1026,146),120)}
+ if s==27{lens(pos(2750,-1790,1490),pos(1650,-4210,1125),356,90)}
+ if s==28{lens(pos(6999,-9000,3380),pos(882,-5730,1640),347,90)}
+ if s==29{across(256)}
+ if s==30{reverse(358)}
+ if s==31{lens(pos(1560,-3060,1710),pos(2060,-7480,1210-e(f,1160,1175,458)),443+e(f,1158,1186,48),80)}
+ if s==32{across(240)}
+ if s==33{lens(pos(0,-3880,7360),pos(0,-315,301),322,80)}
+ if s==34{lens(pos(144,-6220,1460),pos(0,-1140,1030),465+e(f,1247,1264,98),60)}
+ if s==35{actor(-1,480)}
+ if s==36{picture(215)}
+ if s==37{picture(215)}
+}
+fn atcamera(f){return -4620+e(f,tick(626),tick(642),460)}
+fn last(s,f){
+ if s==38{lens(pos(0,-7980,2290),pos(0,-1160,1520),399,2800)}
+ if s==39{lens(pos(0,-10430,3300),pos(0,-590,1980),339,4990)}
+ if s==40{lens(pos(410,-5480,1230),pos(0,-1490,1080),468+e(f,1440,1477,86),90)}
+ if s==41{actor(1,631)}
+ if s==42{wide(462)}
+ if s==43{across(244)}
+ if s==44{reverse(359)}
+ if s==45{across(250)}
+ if s==46{lens(pos(547,-5580,1060),pos(0,-2470,997),350,100)}
+ if s==47{dial(658)}
+ if s==48{lens(pos(0,-4820,4370),pos(0,-31,1050),205,80)}
+ if s==49{lens(pos(0,-5460,1240),pos(0,-2410,1210),301,90)}
+ if s==50{lens(pos(0,-11800,2950),pos(0,-1490,1907),356-e(f,1827,1857,43),6000)}
+ if s==51{picture(190)}
+ if s==52{picture(190)}
+ if s==53{lens(pos(900,-9710,2870),pos(0,-1590,1818),286,4090)}
+ if s==54{dial(555)}
+ if s==55{picture(190)}
+ if s==56{picture(190)}
+}
+fn camera(f){
+ s=shot(f)
+ put("F ") n(f) n(s)
+ if s<19{first(s,f)}else if s<38{middle(s,f)}else{last(s,f)}
+}
+fn timer(f,begin,end){
+ if f<tick(begin)-2 or f>tick(end)+4{return 0}
+ progress=lin(f,tick(begin),tick(end))
+ countlit=5-progress*5/1000
+ for j in 0 .. 5{if j>=countlit{hide(74+j)}}
+ move(73,-pulse(f,tick(begin),4,97),0,0)
+ move(71,0,80-pulse(f,tick(end),3,133),0)
+ if f<tick(end)-1 or f>tick(end)+3{hide(72)}
+ return 1
+}
+fn clockwork(f){
+ angle(96,0,3600*f/TOTAL,0)
+ if timer(f,290,330){return 0}
+ if timer(f,590,674){return 0}
+ if timer(f,960,1090){return 0}
+ if timer(f,1376,1580){return 0}
+ if timer(f,1684,1722){return 0}
+ hide(72)
+ for j in 0 .. 5{hide(74+j)}
+}

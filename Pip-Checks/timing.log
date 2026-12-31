@@ -1,0 +1,6 @@
+make work/studio.txt work/five/test.hb 13.73 18.29 21.36
+code work/picture.hb work/five/test.eh 6.37 6.82 8.09
+run work/picture.hb 47.29 53.7 85.81
+run work/cues.hb work/negative 5.55 6.64 7.96
+run work/press.hb --steps 5000000000 work/cues 654.44 774.27 868.95
+run work/exam.hb work/negative 38.52 39.66 40.93

@@ -1,0 +1,12 @@
+PASS  exposures=2160 shots=56 poses=96594 printer=385 voices=63 
+Rejected drop last | humboldt: work/blocking.hb stopped at offset 599: truncated or extended line 117: if id!=2159 or shot!=56 or voice!=63{stop("truncated 
+Rejected frame repeated | humboldt: work/blocking.hb stopped at offset 1358: frame sequence 210 line 78: if field(line,1)!=id{stop("frame sequence ",decimal(id))
+Rejected misplaced plate | humboldt: work/blocking.hb stopped at offset 1463: incorrect still 1309 line 86: if n<0 or field(line,1)!=n or field(line,2)!=target(n)
+Rejected missing wing | humboldt: work/blocking.hb stopped at offset 1178: Pip 0 line 61: if j!=12 and keys[50+j]==0{stop("Pip ",decimal(id))} 
+Rejected zero scale | humboldt: work/blocking.hb stopped at offset 1310: scale line 73: if field(line,k)<1 or field(line,k)>1200{stop("scale")} 
+Rejected missed detent | humboldt: work/blocking.hb stopped at offset 1239: button 348 line 65: if pressframe(id)!=p{stop("button ",decimal(id))} 
+Rejected extra joint | humboldt: work/blocking.hb stopped at offset 1276: bad or duplicate joint 0 line 70: if j<1 or j>103 or keys[j]!=0{stop("bad or duplica
+Rejected skipped shot | humboldt: work/blocking.hb stopped at offset 1381: shot sequence line 80: if q<1 or q<shot or q>shot+1{stop("shot sequence")} 
+Rejected wild gain | humboldt: work/blocking.hb stopped at offset 1505: printer range line 90: if k<0 or k>1000{stop("printer range")} 
+Rejected subframe voice | humboldt: work/blocking.hb stopped at offset 544: speech not on exposure line 111: if field(line,2)%2000!=0{stop("speech not on exposur
+Rejected invalid lens | humboldt: work/blocking.hb stopped at offset 1425: lens line 81: if field(line,9)<150 or field(line,9)>1000 or field(line,10)<1 or fiel
