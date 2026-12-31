@@ -1,0 +1,435 @@
+{
+  "format": "lattice/v1",
+  "generation": 1,
+  "heads": {
+    "original": 1,
+    "heartbeat": 1,
+    "mechanics": 2,
+    "cuts": 2,
+    "pipeline": 2,
+    "edit": 2,
+    "proof": 2,
+    "stereo": 1
+  },
+  "locks": [
+    {
+      "name": "Premiere",
+      "created": "2026-12-31T04:24:28.536Z",
+      "heads": {
+        "original": 1,
+        "heartbeat": 1,
+        "mechanics": 1,
+        "cuts": 1,
+        "pipeline": 1,
+        "edit": 1,
+        "proof": 1
+      },
+      "unsettled": []
+    },
+    {
+      "name": "Picture",
+      "created": "2026-12-31T04:24:28.536Z",
+      "heads": {
+        "original": 1,
+        "heartbeat": 1,
+        "mechanics": 2,
+        "cuts": 2,
+        "pipeline": 2,
+        "edit": 2,
+        "proof": 1
+      },
+      "unsettled": []
+    },
+    {
+      "name": "Recovery",
+      "created": "2026-12-31T04:24:28.536Z",
+      "heads": {
+        "original": 1,
+        "heartbeat": 1,
+        "mechanics": 2,
+        "cuts": 2,
+        "pipeline": 2,
+        "edit": 2,
+        "proof": 2,
+        "stereo": 1
+      },
+      "unsettled": []
+    }
+  ],
+  "name": "Room for Pip · recovery index",
+  "revisions": [
+    {
+      "author": "Production recovery",
+      "id": "original",
+      "title": "Premiere",
+      "body": "The release lives on main. Run sh assemble.sh in a Linux checkout.",
+      "links": [],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {
+        "commit": "e56cbf5d582eb0b5ad9876b5889ad7919469ce26",
+        "sha256": "18136e91e0743a4018d47ecbfd7609d51ae86669703fcbf9eed89cf0bce71853"
+      }
+    },
+    {
+      "author": "Production recovery",
+      "id": "heartbeat",
+      "title": "Five shutter exposures",
+      "body": "Keep 396, 809, 1308, 1896 and 2066 at 12 exposures per second. Keep the imitation, the empty mark, Regent’s misguided help and the quiet exchange of looks.",
+      "links": [
+        {
+          "to": "original",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "mechanics",
+      "title": "Button and delay",
+      "body": "The original sleeve overlaps the release. The waits increase with no visible adjustment.",
+      "links": [
+        {
+          "to": "original",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "cuts",
+      "title": "Paper holds",
+      "body": "313 photo exposures.",
+      "links": [
+        {
+          "to": "heartbeat",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "pipeline",
+      "title": "Production tools",
+      "body": "Humboldt and EH02, Python, Pillow, NumPy, two GL bindings and FFmpeg.",
+      "links": [
+        {
+          "to": "original",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "edit",
+      "title": "Premiere picture",
+      "body": "Source available at original commit.",
+      "links": [
+        {
+          "to": "mechanics",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        },
+        {
+          "to": "cuts",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        },
+        {
+          "to": "pipeline",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "proof",
+      "title": "Premiere review",
+      "body": "Structural checks passed an empty wall.",
+      "links": [
+        {
+          "to": "edit",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "mechanics",
+      "title": "Escapement",
+      "body": "Brass selector, joints 79 and 80. Settled stops at 362, 718, 1162, 1661, 2039. Loose spring at 1954. Wing tip clearances below 0.001.",
+      "links": [
+        {
+          "to": "original",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": 1,
+      "version": 2,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "cuts",
+      "title": "Second Sitting pacing",
+      "body": "271 print exposures. Last exposures 441, 847, 1351, 1948 and 2159. Insert cuts 710, 1154, 1653 and 1968.",
+      "links": [
+        {
+          "to": "heartbeat",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": 1,
+      "version": 2,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "pipeline",
+      "title": "Trial dependencies",
+      "body": "Direct EGL via ctypes. Humboldt writes WAV and captions, checks voices and modifies the optional track flag. Trial source lost with host.",
+      "links": [
+        {
+          "to": "original",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": 1,
+      "version": 2,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {}
+    },
+    {
+      "author": "Production recovery",
+      "id": "edit",
+      "title": "Revised picture",
+      "body": "98,754 pose records. Preserve using the packed Blender stage.",
+      "links": [
+        {
+          "to": "mechanics",
+          "version": 2,
+          "type": "depends",
+          "propagate": true
+        },
+        {
+          "to": "cuts",
+          "version": 2,
+          "type": "depends",
+          "propagate": true
+        },
+        {
+          "to": "pipeline",
+          "version": 2,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": 1,
+      "version": 2,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {
+        "negative": "f1e048051de56f0c262df0e8e5c7920008f524966b8efe0bff22f3e75fa23444"
+      }
+    },
+    {
+      "author": "Production recovery",
+      "id": "stereo",
+      "title": "Second Sitting stage",
+      "body": "Open the Blender scene at frame 1. The packed sound matched the first 8640000 sample frames.",
+      "links": [
+        {
+          "to": "edit",
+          "version": 2,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": null,
+      "version": 1,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {
+        "commit": "f32cc67846fc3a216289ad8f6ab52b7db433461d",
+        "path": "Second-Sitting/Second-Sitting.blend",
+        "blob": "519993ed4f8c8e28876f5442cfe4c5f49e7286aa"
+      }
+    },
+    {
+      "author": "Production recovery",
+      "id": "proof",
+      "title": "Recovery boundary",
+      "body": "Reconstructed from session observations after disconnect. The original two Lattice locks were verified during production. This is a fresh index, not a verbatim export. The encoded movie checksum is recorded for identification only. Movie upload and uninterrupted playback remain unverified.",
+      "links": [
+        {
+          "to": "edit",
+          "version": 2,
+          "type": "depends",
+          "propagate": true
+        },
+        {
+          "to": "stereo",
+          "version": 1,
+          "type": "depends",
+          "propagate": true
+        }
+      ],
+      "kind": "Note",
+      "role": "Seed",
+      "created": "2026-12-31T04:24:28.536Z",
+      "components": [],
+      "parent": 1,
+      "version": 2,
+      "payload": null,
+      "rules": {
+        "avoid": [],
+        "use": []
+      },
+      "facts": {
+        "movie": "aeb228c97a2d3edff9434a1b94ead50751f7c0bbe2740d593a5a3304ab2fe4a1"
+      }
+    }
+  ],
+  "unsettled": []
+}
